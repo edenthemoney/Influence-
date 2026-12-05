@@ -19,13 +19,13 @@ export const metadata: Metadata = {
       'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
     url: 'https://influencecreators.marketing/dec16',
     type: 'website',
-    images: [{ url: 'https://influencecreators.marketing/dec16-assets/des-hero.webp', width: 1200, height: 1500, alt: 'Deseray Marie, host of Influence Connect' }],
+    images: [{ url: 'https://influencecreators.marketing/dec16-assets/des-event-hero.webp', width: 1500, height: 2000, alt: 'Deseray Marie, host of Influence Connect' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${HEADLINE} — Dec 16`,
     description: 'Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
-    images: ['https://influencecreators.marketing/dec16-assets/des-hero.webp'],
+    images: ['https://influencecreators.marketing/dec16-assets/des-event-hero.webp'],
   },
 };
 
@@ -39,7 +39,7 @@ const eventJsonLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventRescheduled',
   previousStartDate: '2026-11-18T16:00:00-05:00',
-  image: ['https://influencecreators.marketing/dec16-assets/des-hero.webp'],
+  image: ['https://influencecreators.marketing/dec16-assets/des-event-hero.webp'],
   location: {
     '@type': 'Place',
     name: INFLUENCE_CONNECT.venue,
@@ -69,31 +69,48 @@ const DRINKS = [
 
 const label = 'text-[13px] font-bold uppercase tracking-[0.16em] text-[#c9a96e]';
 
+// First-screen hero. Variant A (default): Des at a real event with another guest (crop of des-21).
+// Variant B: /dec16-assets/des-venue-hero.webp — Des with a pool and buildings behind her (site hero poster).
+const HERO = {
+  src: '/dec16-assets/des-event-hero.webp',
+  width: 1500,
+  height: 2000,
+  alt: 'Deseray Marie, host of Influence Connect',
+} as const;
+
 export default function TicketsPage() {
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-black pb-[env(safe-area-inset-bottom)] text-[#f4efe6]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
 
-      {/* Deseray Marie, the host, as the header photo. Same portrait as the host section, shown in full 4:5 so her face and body are not cropped. Photo only, no text on it. */}
-      <div className="ic-hero-photo relative">
-        <div className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10"><ShareButton variant="icon" /></div>
-        <img
-          src="/dec16-assets/des-hero.webp"
-          alt="Deseray Marie, host"
-          width={1200}
-          height={1500}
-          fetchPriority="high"
-          decoding="async"
-          className="h-full w-full object-cover object-center"
-        />
-      </div>
+      {/* First screen: Des in a real setting + event name, date, venue, host, above the Entry bar. */}
+      <section className="ic-invite" aria-label="Influence Connect">
+        <div className="ic-invite-photo">
+          <div className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10"><ShareButton variant="icon" /></div>
+          <img
+            src={HERO.src}
+            alt={HERO.alt}
+            width={HERO.width}
+            height={HERO.height}
+            fetchPriority="high"
+            decoding="async"
+            className="h-full w-full object-cover object-[center_18%]"
+          />
+        </div>
+        <div className="ic-invite-copy" data-testid="event-invite">
+          <p className="font-display whitespace-nowrap text-[clamp(30px,8.4vw,40px)] font-bold leading-[1.02] tracking-[0.02em] text-[#c9a96e]">
+            Influence Connect
+          </p>
+          <p className="mt-2 text-[13px] font-black uppercase tracking-[0.14em] text-[#c9a96e]">An Evening for Business Owners</p>
+          <p className="mt-3 text-[17px] font-bold leading-snug text-[#f4efe6]">Wed Dec 16 · 4–7 PM</p>
+          <p className="mt-1 text-[17px] font-semibold leading-snug text-[#f4efe6]">Serena Pastificio</p>
+          <p className="mt-0.5 text-[15px] font-medium leading-snug text-[#f4efe6]/90">Mizner Park, Boca Raton</p>
+          <p className="mt-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">Hosted by Deseray Marie</p>
+        </div>
+      </section>
 
-      <header className="px-5 pb-6">
-        <p className="font-display -mt-1 whitespace-nowrap text-[min(68px,calc((100vw-40px)*0.152))] font-bold leading-[0.95] tracking-[0.04em] text-[#c9a96e]">
-          INFLUENCE
-        </p>
-        <p className="mt-3 text-[14px] font-black uppercase tracking-[0.13em] text-[#c9a96e]">Influence Connect · An Evening for Business Owners</p>
-        <h1 className="mt-4 font-display font-extrabold leading-[1.02]">
+      <header className="px-5 pb-6 pt-6">
+        <h1 className="font-display font-extrabold leading-[1.02]">
           <span className="block text-[min(38px,calc((100vw-40px)*0.092))] text-[#f4efe6]">Meet the Right</span>
           <span className="mt-1 block whitespace-nowrap text-[min(52px,calc((100vw-40px)*0.117))] font-bold tracking-[0.02em] text-[#c9a96e]">
             BRAND
