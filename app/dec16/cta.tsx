@@ -8,21 +8,22 @@ const gold = 'flex min-h-14 touch-manipulation items-center justify-center bg-[#
 export function HeroButtons() {
   return (
     <div id="hero-cta" className="px-5 pb-4">
-      <a href={PAYMENT_LINK_URL} className={`${gold} w-full min-h-[60px] flex-col gap-0.5 py-2 text-[17px]`}><span className="whitespace-nowrap text-[15px]">Business Owner Entry · $75&nbsp;&nbsp;→</span><span className="text-[11px] font-bold tracking-[0.16em] opacity-80">Curated introductions · apps on us</span></a>
+      <a href={PAYMENT_LINK_URL} className={`${gold} w-full min-h-[60px] text-[17px]`}>Entry · $75&nbsp;&nbsp;→</a>
       <ShareButton className="mt-3" />
     </div>
   );
 }
 
 export function StickyBar() {
-  const [pastHero, setPastHero] = useState(false);
+  const [heroOff, setHeroOff] = useState(false);
   const [formVisible, setFormVisible] = useState(false);
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById('hero-cta');
+    const hero = document.querySelector('#hero-cta a');
     const form = document.getElementById('rsvp');
-    const io1 = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting && e.boundingClientRect.top < 0));
+    // Show the bar whenever the hero Entry button is off screen: below the fold on load (short iPhone/Instagram viewports) or scrolled past.
+    const io1 = new IntersectionObserver(([e]) => setHeroOff(e.intersectionRatio < 0.98), { threshold: [0, 0.98, 1] });
     const io2 = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting), { rootMargin: '0px 0px -10% 0px' });
     if (hero) io1.observe(hero);
     if (form) io2.observe(form);
@@ -33,15 +34,16 @@ export function StickyBar() {
     return () => { io1.disconnect(); io2.disconnect(); document.removeEventListener('focusin', fin); document.removeEventListener('focusout', fout); };
   }, []);
 
-  const show = pastHero && !formVisible && !focused;
+  const show = heroOff && !formVisible && !focused;
   return (
     <div
       data-testid="sticky-bar"
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 md:hidden ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
     >
       <div className="mx-auto max-w-[440px]">
-        <a href={PAYMENT_LINK_URL} tabIndex={show ? 0 : -1} className={`${gold} w-full`}>Business Owner Entry · $75&nbsp;&nbsp;→</a>
+        <a href={PAYMENT_LINK_URL} tabIndex={show ? 0 : -1} className={`${gold} w-full`}>Entry · $75&nbsp;&nbsp;→</a>
+        <p className="mt-2 text-center text-[12px] font-bold uppercase tracking-[0.12em] text-[#f4efe6]/80">Wed Dec 16 · 4–7 PM · Serena, Mizner Park</p>
       </div>
     </div>
   );

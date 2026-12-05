@@ -22,7 +22,7 @@ export const INFLUENCE_CONNECT = {
   maxGentlemenQuantity: 8,
   ladiesLabel: 'Free RSVP for ladies & brand ambassadors',
   ladiesPerk: 'First drink free',
-  gentlemenLabel: 'Business Owner Entry · $75',
+  gentlemenLabel: 'Entry · $75',
   gentlemenPerk: 'Apps on us',
   dressCode: 'All black, touch of gold',
   theme: 'Black & Gold Soirée',

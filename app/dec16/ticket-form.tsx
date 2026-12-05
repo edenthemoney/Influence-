@@ -56,7 +56,7 @@ export default function TicketForm() {
     <form id="rsvp" onSubmit={onSubmit} className="scroll-mt-4 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-10" noValidate>
       <div className="ic-rule mb-6" />
       <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] text-[#c9a96e]">Ladies &amp; brand ambassadors · free RSVP</h2>
-      <p className="mt-1 text-[15px] text-[#f4efe6]/75">First drink free. Add your name to the door list. Business owners: use the $75 entry above.</p>
+      <p className="mt-1 text-[15px] text-[#f4efe6]/75">First drink free. Add your name to the door list. Business owners: tap Entry · $75.</p>
           <div className="mt-4 grid gap-3">
             <label className={labelClass}>
               Name

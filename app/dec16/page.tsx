@@ -11,15 +11,21 @@ const HEADLINE = 'Meet the Right Brand Ambassadors for Your Business';
 
 export const metadata: Metadata = {
   title: { absolute: `${HEADLINE} — Dec 16 | Influence` },
-  description: `${INFLUENCE_CONNECT.name}: an evening for business owners and brand ambassadors. Curated introductions to brand ambassadors matched to your business. Wednesday, December 16, 2026, 4–7 PM ET at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. Business Owner Entry $75, apps on us. Ladies and brand ambassadors RSVP free.`,
+  description: `${INFLUENCE_CONNECT.name}: an evening for business owners and brand ambassadors. Curated introductions to brand ambassadors matched to your business. Wednesday, December 16, 2026, 4–7 PM ET at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75, apps on us. Ladies and brand ambassadors RSVP free.`,
   alternates: { canonical: 'https://influencecreators.marketing/dec16' },
   openGraph: {
     title: `${HEADLINE} — Dec 16`,
     description:
-      'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Business Owner Entry $75.',
+      'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
     url: 'https://influencecreators.marketing/dec16',
     type: 'website',
     images: [{ url: 'https://influencecreators.marketing/dec16-assets/patio-hero.webp', width: 780, height: 560, alt: 'Serena Pastificio patio under string lights' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${HEADLINE} — Dec 16`,
+    description: 'Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
+    images: ['https://influencecreators.marketing/dec16-assets/patio-hero.webp'],
   },
 };
 
@@ -49,7 +55,7 @@ const eventJsonLd = {
   organizer: { '@type': 'Person', name: INFLUENCE_CONNECT.host },
   offers: [
     { '@type': 'Offer', name: 'Ladies & Brand Ambassadors RSVP', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://influencecreators.marketing/dec16' },
-    { '@type': 'Offer', name: 'Business Owner Entry', price: '75', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://influencecreators.marketing/dec16' },
+    { '@type': 'Offer', name: 'Entry', price: '75', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: 'https://influencecreators.marketing/dec16' },
   ],
 };
 
@@ -140,7 +146,7 @@ export default function TicketsPage() {
           href={PAYMENT_LINK_URL}
           className="mt-4 flex min-h-14 w-full touch-manipulation items-center justify-center bg-[#c9a96e] px-4 text-[16px] font-black uppercase tracking-[0.14em] text-[#0b0a08]"
         >
-          Business Owner Entry · $75&nbsp;&nbsp;→
+          Entry · $75&nbsp;&nbsp;→
         </a>
       </section>
 
@@ -158,7 +164,7 @@ export default function TicketsPage() {
         <h2 id="how" className={label}>How it works</h2>
         <ol className="mt-3 space-y-3">
           {[
-            ['Get your entry', 'Business Owner Entry is $75. Apps are on us.'],
+            ['Get your entry', 'Entry is $75. Apps are on us.'],
             ['Tell us about your business', 'At check-in, share what you sell and who you want to reach.'],
             ['Meet your matches', 'Deseray and the Influence team introduce you to brand ambassadors who fit.'],
           ].map(([t, d], i) => (
@@ -224,7 +230,7 @@ export default function TicketsPage() {
         </h2>
         <ul className="mt-3 space-y-2 text-[17px] font-medium leading-snug text-[#f4efe6]">
           <li>
-            <span className="font-bold text-[#c9a96e]">Business Owner Entry · $75</span> · curated introductions to brand ambassadors matched to your business, apps on us
+            <span className="font-bold text-[#c9a96e]">Entry · $75</span> · curated introductions to brand ambassadors matched to your business, apps on us
           </li>
           <li>
             <span className="font-bold text-[#c9a96e]">Ladies &amp; brand ambassadors</span> · free RSVP, first drink free

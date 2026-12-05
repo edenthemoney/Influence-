@@ -196,7 +196,7 @@ export const campaigns: Campaign[] = [
     bio: 'See you at Influence Connect.',
     service: 'event',
     serviceLabel: 'Business owner evening',
-    external: { href: '/dec16', label: 'Business Owner Entry · $75' },
+    external: { href: '/dec16', label: 'Entry · $75' },
     backdrop: `${S}/bg-event.webp`,
     grid: [
       { src: `${S}/serena-patio-sq.webp` }, { src: `${S}/og-dessertz-line-sq-a.webp`, reel: true }, { src: `${S}/serena-martini-sq.webp` },
