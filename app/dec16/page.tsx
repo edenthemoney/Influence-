@@ -84,28 +84,15 @@ export default function TicketsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
 
       {/* First screen: Des in a real setting + event name, date, venue, host, above the Entry bar. */}
-      <section className="ic-invite" aria-label="Influence Connect">
-        <div className="ic-invite-photo">
-          <div className="absolute left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10"><ShareButton variant="icon" /></div>
-          <img
-            src={HERO.src}
-            alt={HERO.alt}
-            width={HERO.width}
-            height={HERO.height}
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover object-[center_18%]"
-          />
+      <section className="ic-invite ic-e" aria-label="Influence Connect">
+        <div className="ic-invite-photo ic-e-photo">
+          <img src="/dec16-assets/dec16-flyer-hero.webp" alt="Influence Connect flyer: Wed Dec 16, 4–7 PM, Serena Pastificio, Boca Raton, hosted by Deseray Marie" width={1080} height={1350} fetchPriority="high" decoding="async" className="h-full w-full object-contain object-center" />
         </div>
-        <div className="ic-invite-copy" data-testid="event-invite">
-          <p className="font-display whitespace-nowrap text-[clamp(30px,8.4vw,40px)] font-bold leading-[1.02] tracking-[0.02em] text-[#c9a96e]">
-            Influence Connect
-          </p>
-          <p className="mt-2 text-[13px] font-black uppercase tracking-[0.14em] text-[#c9a96e]">An Evening for Business Owners</p>
-          <p className="mt-3 text-[17px] font-bold leading-snug text-[#f4efe6]">Wed Dec 16 · 4–7 PM</p>
-          <p className="mt-1 text-[17px] font-semibold leading-snug text-[#f4efe6]">Serena Pastificio</p>
-          <p className="mt-0.5 text-[15px] font-medium leading-snug text-[#f4efe6]/90">Mizner Park, Boca Raton</p>
-          <p className="mt-2.5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">Hosted by Deseray Marie</p>
+        <div className="ic-invite-copy ic-e-copy" data-testid="event-invite">
+          <div className="absolute right-3 top-2 z-10"><ShareButton variant="icon" /></div>
+          <p className="font-display whitespace-nowrap text-[clamp(26px,7.4vw,32px)] font-bold leading-[1.02] tracking-[0.02em] text-[#c9a96e]">Influence Connect</p>
+          <p className="mt-1.5 text-[15px] font-bold leading-snug text-[#f4efe6]">Wed Dec 16 · 4–7 PM · Serena Pastificio, Mizner Park, Boca Raton</p>
+          <p className="mt-1.5 text-[13px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">Hosted by Deseray Marie</p>
         </div>
       </section>
 

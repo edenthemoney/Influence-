@@ -78,3 +78,8 @@
     transform: none;
   }
 }
+
+/* Option E: flyer artwork as the hero, uncropped. */
+.ic-e-photo::after { display: none; }
+.ic-e-photo { min-height: 8rem; }
+.ic-e-copy { position: relative; padding-top: 0.5rem; padding-bottom: 0.6rem; }
