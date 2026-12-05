@@ -19,13 +19,13 @@ export const metadata: Metadata = {
       'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
     url: 'https://influencecreators.marketing/dec16',
     type: 'website',
-    images: [{ url: 'https://influencecreators.marketing/dec16-assets/patio-hero.webp', width: 780, height: 560, alt: 'Serena Pastificio patio under string lights' }],
+    images: [{ url: 'https://influencecreators.marketing/dec16-assets/des-hero.webp', width: 1200, height: 1500, alt: 'Deseray Marie, host of Influence Connect' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${HEADLINE} — Dec 16`,
     description: 'Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
-    images: ['https://influencecreators.marketing/dec16-assets/patio-hero.webp'],
+    images: ['https://influencecreators.marketing/dec16-assets/des-hero.webp'],
   },
 };
 
@@ -39,7 +39,7 @@ const eventJsonLd = {
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventRescheduled',
   previousStartDate: '2026-11-18T16:00:00-05:00',
-  image: ['https://influencecreators.marketing/dec16-assets/patio-hero.webp'],
+  image: ['https://influencecreators.marketing/dec16-assets/des-hero.webp'],
   location: {
     '@type': 'Place',
     name: INFLUENCE_CONNECT.venue,
@@ -74,17 +74,17 @@ export default function TicketsPage() {
     <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-black pb-[env(safe-area-inset-bottom)] text-[#f4efe6]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventJsonLd) }} />
 
-      {/* Serena string-light patio. Photo only, no text on it. */}
+      {/* Deseray Marie, the host, as the header photo. Same portrait as the host section, shown in full 4:5 so her face and body are not cropped. Photo only, no text on it. */}
       <div className="ic-hero-photo relative">
         <div className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10"><ShareButton variant="icon" /></div>
         <img
-          src="/dec16-assets/patio-hero.webp"
-          alt="Serena Pastificio patio under string lights, Mizner Park"
-          width={780}
-          height={560}
+          src="/dec16-assets/des-hero.webp"
+          alt="Deseray Marie, host"
+          width={1200}
+          height={1500}
           fetchPriority="high"
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
         />
       </div>
 
