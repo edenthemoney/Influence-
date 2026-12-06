@@ -4,7 +4,7 @@ import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
 import ShareButton from './share-button';
 
 export const PERKS_LINE =
-  'Every ticket includes you and a guest, each with a free drink or appetizer, plus an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
+  'Every ticket includes you + a guest, each with a free drink or appetizer, plus an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
 
 const gold =
   'flex min-h-14 touch-manipulation items-center justify-center bg-[#c9a96e] px-3 text-center text-[#0b0a08]';
@@ -25,8 +25,9 @@ export function TicketButton({
       <span className="text-[17px] font-black uppercase leading-none tracking-[0.12em]">
         Entry · $75&nbsp;&nbsp;→
       </span>
+      {/* Shorter fallback: the preferred 'Guest + drink or appetizer each + $1K drawing' wraps at 375px. */}
       <span className="text-[14px] font-bold leading-tight tracking-normal normal-case">
-        Bring a guest · free drink or app each
+        You + guest · drink or app · $1K drawing
       </span>
     </a>
   );
@@ -70,14 +71,34 @@ export function StickyBar() {
     return () => { io1.disconnect(); io2.disconnect(); document.removeEventListener('focusin', fin); document.removeEventListener('focusout', fout); };
   }, []);
 
+  // Keep the first-screen flyer and subtitle ending above this panel (never half-covered).
+  useEffect(() => {
+    const root = document.querySelector('.ic-tickets') as HTMLElement | null;
+    const bar = document.querySelector('[data-testid="sticky-bar"]') as HTMLElement | null;
+    if (!root || !bar) return;
+    const apply = () => {
+      const h = bar.offsetHeight;
+      if (h > 0) root.style.setProperty('--ic-sticky-h', `${h}px`);
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(bar);
+    window.addEventListener('resize', apply);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', apply);
+    };
+  }, []);
+
   const show = heroOff && !formVisible && !focused;
   return (
     <div
       data-testid="sticky-bar"
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
     >
       <div className="mx-auto max-w-[440px]">
+        <PerksLine className="mb-2 text-center" />
         <TicketButton tabIndex={show ? 0 : -1} />
         <p className="mt-2 text-center text-[12px] font-bold uppercase tracking-[0.12em] text-[#f4efe6]/80">Wed Dec 16 · 4–7 PM · Serena, Mizner Park</p>
       </div>
