@@ -2,8 +2,7 @@
 import type { Metadata } from 'next';
 import TicketForm from './ticket-form';
 import Countdown from './countdown';
-import { HeroButtons, StickyBar } from './cta';
-import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
+import { HeroButtons, StickyBar, TicketButton, PerksLine } from './cta';
 import ShareButton from './share-button';
 import { INFLUENCE_CONNECT } from '@/lib/dec16/influence-connect';
 
@@ -146,12 +145,8 @@ export default function TicketsPage() {
 
       <section className="px-5 pb-6" aria-label="Countdown and tickets">
         <Countdown />
-        <a
-          href={PAYMENT_LINK_URL}
-          className="mt-4 flex min-h-14 w-full touch-manipulation items-center justify-center bg-[#c9a96e] px-4 text-[16px] font-black uppercase tracking-[0.14em] text-[#0b0a08]"
-        >
-          Entry · $75&nbsp;&nbsp;→
-        </a>
+        <TicketButton className="mt-4" />
+        <PerksLine className="mt-2.5 text-center" />
       </section>
 
       <div className="ic-rule mx-5" />

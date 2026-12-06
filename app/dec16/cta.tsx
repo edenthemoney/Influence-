@@ -3,12 +3,48 @@ import { useEffect, useState } from 'react';
 import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
 import ShareButton from './share-button';
 
-const gold = 'flex min-h-14 touch-manipulation items-center justify-center bg-[#c9a96e] px-3 text-center text-[15px] font-black uppercase tracking-[0.12em] text-[#0b0a08]';
+export const PERKS_LINE =
+  'Every ticket includes a free drink, an appetizer, and an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
+
+const gold =
+  'flex min-h-14 touch-manipulation items-center justify-center bg-[#c9a96e] px-3 text-center text-[#0b0a08]';
+
+export function TicketButton({
+  className = '',
+  tabIndex,
+}: {
+  className?: string;
+  tabIndex?: number;
+}) {
+  return (
+    <a
+      href={PAYMENT_LINK_URL}
+      tabIndex={tabIndex}
+      className={`${gold} w-full min-h-[64px] flex-col gap-1 py-2.5 ${className}`}
+    >
+      <span className="text-[17px] font-black uppercase leading-none tracking-[0.12em]">
+        Entry · $75&nbsp;&nbsp;→
+      </span>
+      <span className="text-[14px] font-bold leading-tight tracking-normal normal-case">
+        Free drink + appetizer + $1K drawing entry
+      </span>
+    </a>
+  );
+}
+
+export function PerksLine({ className = '' }: { className?: string }) {
+  return (
+    <p className={`text-[15px] font-bold leading-snug text-[#f4efe6] ${className}`}>
+      {PERKS_LINE}
+    </p>
+  );
+}
 
 export function HeroButtons() {
   return (
     <div id="hero-cta" className="px-5 pb-4">
-      <a href={PAYMENT_LINK_URL} className={`${gold} w-full min-h-[60px] text-[17px]`}>Entry · $75&nbsp;&nbsp;→</a>
+      <TicketButton />
+      <PerksLine className="mt-2.5 text-center" />
       <ShareButton className="mt-3" />
     </div>
   );
@@ -42,7 +78,8 @@ export function StickyBar() {
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
     >
       <div className="mx-auto max-w-[440px]">
-        <a href={PAYMENT_LINK_URL} tabIndex={show ? 0 : -1} className={`${gold} w-full`}>Entry · $75&nbsp;&nbsp;→</a>
+        <PerksLine className="mb-2 text-center" />
+        <TicketButton tabIndex={show ? 0 : -1} />
         <p className="mt-2 text-center text-[12px] font-bold uppercase tracking-[0.12em] text-[#f4efe6]/80">Wed Dec 16 · 4–7 PM · Serena, Mizner Park</p>
       </div>
     </div>
