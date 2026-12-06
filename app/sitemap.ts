@@ -67,7 +67,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { route: '/creators-for-photoshoot', priority: 0.85, changeFrequency: 'monthly' },
     { route: '/influencer-marketing-miami-main', priority: 0.85, changeFrequency: 'monthly' },
     { route: '/viral-challenge-creators', priority: 0.8, changeFrequency: 'monthly' },
-    { route: '/music-reaction-videos', priority: 0.8, changeFrequency: 'monthly' },
     { route: '/bottle-girls-miami', priority: 0.8, changeFrequency: 'monthly' },
     { route: '/song-promotion-instagram', priority: 0.8, changeFrequency: 'monthly' },
     { route: '/actress-creators-miami', priority: 0.85, changeFrequency: 'monthly' },

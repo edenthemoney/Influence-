@@ -32,6 +32,7 @@ const nextConfig = {
       { source: '/influencer-marketing-miami-es', destination: '/influencer-marketing-miami', statusCode: 301 },
       { source: '/influencer-marketing-south-beach', destination: '/influencer-marketing-miami', statusCode: 301 },
       { source: '/influencer-marketing-wynwood', destination: '/influencer-marketing-miami', statusCode: 301 },
+      { source: '/music-reaction-videos', destination: '/music-promotion', statusCode: 301 },
       { source: '/music-video-creators-miami', destination: '/music-video-creators', statusCode: 301 },
       { source: '/ugc-vs-traditional-ads', destination: '/ugc-content', statusCode: 301 },
       { source: '/book', destination: '/start', permanent: true },
