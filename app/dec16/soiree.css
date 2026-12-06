@@ -3,7 +3,7 @@
   --ic-gold: #c9a96e;
   --ic-ivory: #f4efe6;
   /* Sticky Entry bar: perks line + two-line button + date line + padding. First screen stops above it. */
-  --ic-sticky-h: calc(13rem + env(safe-area-inset-bottom, 0px));
+  --ic-sticky-h: calc(14.5rem + env(safe-area-inset-bottom, 0px));
   font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
