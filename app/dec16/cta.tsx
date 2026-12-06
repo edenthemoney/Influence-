@@ -4,7 +4,9 @@ import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
 import ShareButton from './share-button';
 
 export const PERKS_LINE =
-  'Every ticket includes you + a guest, each with a free drink or appetizer, plus an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
+  'Every ticket includes a free drink or appetizer and an entry to win $1,000 in brand ambassador services (your first month of marketing free). Bringing a lady guest? She gets in free, with a drink or appetizer too.';
+export const PERKS_LINE_STICKY =
+  'Every ticket includes a free drink or appetizer and an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
 
 const gold =
   'flex min-h-14 touch-manipulation items-center justify-center bg-[#c9a96e] px-3 text-center text-[#0b0a08]';
@@ -25,18 +27,17 @@ export function TicketButton({
       <span className="text-[17px] font-black uppercase leading-none tracking-[0.12em]">
         Entry · $75&nbsp;&nbsp;→
       </span>
-      {/* Shorter fallback: the preferred 'Guest + drink or appetizer each + $1K drawing' wraps at 375px. */}
       <span className="text-[14px] font-bold leading-tight tracking-normal normal-case">
-        You + guest · drink or app · $1K drawing
+        Free drink or appetizer + $1K drawing entry
       </span>
     </a>
   );
 }
 
-export function PerksLine({ className = '' }: { className?: string }) {
+export function PerksLine({ className = '', children = PERKS_LINE }: { className?: string; children?: string }) {
   return (
     <p className={`text-[15px] font-bold leading-snug text-[#f4efe6] ${className}`}>
-      {PERKS_LINE}
+      {children}
     </p>
   );
 }
@@ -98,7 +99,7 @@ export function StickyBar() {
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
     >
       <div className="mx-auto max-w-[440px]">
-        <PerksLine className="mb-2 text-center" />
+        <PerksLine className="mb-2 text-center">{PERKS_LINE_STICKY}</PerksLine>
         <TicketButton tabIndex={show ? 0 : -1} />
         <p className="mt-2 text-center text-[12px] font-bold uppercase tracking-[0.12em] text-[#f4efe6]/80">Wed Dec 16 · 4–7 PM · Serena, Mizner Park</p>
       </div>
