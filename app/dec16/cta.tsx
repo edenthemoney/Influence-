@@ -4,7 +4,7 @@ import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
 import ShareButton from './share-button';
 
 export const PERKS_LINE =
-  'Every ticket includes a free drink, an appetizer, and an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
+  'Every ticket includes you and a guest, each with a free drink or appetizer, plus an entry to win $1,000 in brand ambassador services (your first month of marketing free).';
 
 const gold =
   'flex min-h-14 touch-manipulation items-center justify-center bg-[#c9a96e] px-3 text-center text-[#0b0a08]';
@@ -26,7 +26,7 @@ export function TicketButton({
         Entry · $75&nbsp;&nbsp;→
       </span>
       <span className="text-[14px] font-bold leading-tight tracking-normal normal-case">
-        Free drink + appetizer + $1K drawing entry
+        Bring a guest · free drink or app each
       </span>
     </a>
   );
