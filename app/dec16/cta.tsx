@@ -78,7 +78,6 @@ export function StickyBar() {
       className={`fixed inset-x-0 bottom-0 z-40 border-t border-[#c9a96e]/40 bg-black/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-300 ${show ? 'translate-y-0' : 'pointer-events-none translate-y-full'}`}
     >
       <div className="mx-auto max-w-[440px]">
-        <PerksLine className="mb-2 text-center" />
         <TicketButton tabIndex={show ? 0 : -1} />
         <p className="mt-2 text-center text-[12px] font-bold uppercase tracking-[0.12em] text-[#f4efe6]/80">Wed Dec 16 · 4–7 PM · Serena, Mizner Park</p>
       </div>
