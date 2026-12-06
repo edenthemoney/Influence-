@@ -4,6 +4,7 @@ import { leadMeta } from '../../lib/leadClient';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, ArrowRight, Phone } from 'lucide-react';
+import { trackLead } from '../../lib/analytics';
 
 const gold = '#c9a96e';
 
@@ -47,7 +48,7 @@ export default function SimpleHeadcountBooking() {
 
     // Also send lead to backend so sales can follow up immediately
     try {
-      await fetch('/api/save-lead', {
+      const leadRes = await fetch('/api/save-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -62,6 +63,7 @@ export default function SimpleHeadcountBooking() {
           notes: `Requested date: ${date || 'Not specified'}`,
         }),
       });
+      if (leadRes.ok) trackLead('music_video_headcount');
     } catch {
       // Non-fatal — continue to booking page
     }

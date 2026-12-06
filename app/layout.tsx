@@ -7,6 +7,8 @@ import ChatFunnel from './components/ChatFunnel';
 import PolishFX from './components/PolishFX';
 import LeadQualifier from './components/LeadQualifier';
 import GlobalLeadPopup from './components/GlobalLeadPopup';
+import AnalyticsClicks from './components/AnalyticsClicks';
+import { GA4_MEASUREMENT_ID } from '../lib/analytics';
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: 'swap' });
@@ -737,17 +739,18 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* Google Ads conversion tracking */}
-        {process.env.NEXT_PUBLIC_GOOGLE_ADS_ID && (
+        {/* Google tag: Google Ads conversion tracking + GA4 (one shared gtag loader) */}
+        {(process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || GA4_MEASUREMENT_ID) && (
           <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}`} />
+            <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || GA4_MEASUREMENT_ID}`} />
             <script
               dangerouslySetInnerHTML={{
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
-                  gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}');
+                  ${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}');` : ''}
+                  ${GA4_MEASUREMENT_ID ? `gtag('config', '${GA4_MEASUREMENT_ID}');` : ''}
                 `,
               }}
             />
@@ -786,6 +789,7 @@ export default function RootLayout({
           <LeadQualifier />
           <ChatFunnel />
           <GlobalLeadPopup />
+          {GA4_MEASUREMENT_ID && <AnalyticsClicks />}
         </PostHogProvider>
       </body>
     </html>

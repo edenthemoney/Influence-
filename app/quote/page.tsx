@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Check, ChevronRight, Phone, ArrowRight, TrendingUp, Music, Sparkles, Camera, Play, Film, Wine } from 'lucide-react';
 import MobileNav from '../components/MobileNav';
+import { trackLead } from '../../lib/analytics';
 
 const gold = '#c9a96e';
 
@@ -72,6 +73,7 @@ function QuoteForm() {
       });
 
       if (!res.ok) throw new Error('Failed to submit');
+      trackLead('custom_quote_page');
       setSubmitted(true);
     } catch {
       setError('Something went wrong. Please call or text us directly.');

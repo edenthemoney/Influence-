@@ -1,4 +1,5 @@
 'use client';
+import { trackLead } from './analytics';
 // Client-side lead capture helper: attaches attribution/device meta + anti-spam signals,
 // saves the lead immediately, then opens the one-tap qualifier (LeadQualifier) for the same lead.
 export type LeadContact = { name?: string; phone?: string; email?: string };
@@ -39,6 +40,7 @@ export async function saveLead(contact: LeadContact, source: string, extra: Reco
     });
     const j = await r.json().catch(() => ({}));
     leadId = j.leadId || '';
+    if (r.ok) trackLead(source);
   } catch {}
   try {
     if (contact.name) sessionStorage.setItem('lead_name', contact.name);
