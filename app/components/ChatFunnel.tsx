@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import posthog from 'posthog-js';
 import { MessageCircle, X, ChevronRight, Send } from 'lucide-react';
+import { trackLead } from '../../lib/analytics';
 
 const gold = '#c9a96e';
 
@@ -109,7 +110,7 @@ export default function ChatFunnel() {
     } catch {}
     // Capture the lead immediately so sales can follow up
     try {
-      await fetch('/api/save-lead', {
+      const leadRes = await fetch('/api/save-lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -120,6 +121,7 @@ export default function ChatFunnel() {
           notes: `Chat funnel — Purpose: ${purpose} · ${location === 'remote' ? 'Remote/Digital' : location === 'local' ? 'In-person (South FL)' : 'Unspecified'} · Budget: ${budget}`,
         }),
       });
+      if (leadRes.ok) trackLead('chat_funnel');
     } catch {
       // Non-fatal — still show the recommendation
     }

@@ -4,6 +4,7 @@ import { leadMeta } from '../../lib/leadClient';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Check, ChevronRight } from 'lucide-react';
+import { trackLead } from '../../lib/analytics';
 
 const gold = '#c9a96e';
 
@@ -69,6 +70,7 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error('failed');
+      trackLead('contact_page');
       setSubmitted(true);
     } catch {
       setError('Something went wrong. Please call or text us at (561) 287-7194.');
