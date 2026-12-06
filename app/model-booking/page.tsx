@@ -10,6 +10,7 @@ import { Camera, Sparkles, CalendarDays, RefreshCcw, Users, ChevronRight, Chevro
 // ── Package Data ─────────────────────────────────────────────────────────────
 
 import { PACKAGES, CREW_ADDONS } from '@/lib/booking-packages';
+import { trackLead } from '../../lib/analytics';
 
 
 // ── Streamlined 3-step flow ──
@@ -184,7 +185,7 @@ function ModelBookingContent() {
     // Step 2 (final): save lead, then straight to Stripe
     if (name.trim() && phone.trim() && email.trim()) {
         try {
-          await fetch('/api/save-lead', {
+          const leadRes = await fetch('/api/save-lead', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -196,6 +197,7 @@ function ModelBookingContent() {
               notes: [selectedModel ? `Booked from: ${selectedModel}'s profile` : '', modelPreference ? `Model preference: ${modelPreference}` : ''].filter(Boolean).join(' | '),
             }),
           });
+          if (leadRes.ok) trackLead('booking_flow_details');
       } catch {
         // Non-fatal — continue to checkout
       }
