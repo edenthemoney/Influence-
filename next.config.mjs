@@ -16,6 +16,8 @@ const nextConfig = {
       { source: '/tickets/success', destination: '/dec16/success', statusCode: 301 },
       { source: '/tickets/:path*', destination: '/dec16', statusCode: 301 },
       { source: '/t', destination: '/dec16', statusCode: 301 },
+      // Short ticket link for text posts and bios. Temporary (302) so it can be repointed later.
+      { source: '/tix', destination: '/dec16', statusCode: 302 },
       { source: '/share', destination: '/dec16/share', statusCode: 301 },
       { source: '/nov18', destination: '/dec16', statusCode: 301 },
       { source: '/nov18/:path*', destination: '/dec16/:path*', statusCode: 301 },

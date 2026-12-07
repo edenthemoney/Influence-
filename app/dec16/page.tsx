@@ -2,9 +2,11 @@
 import type { Metadata } from 'next';
 import TicketForm from './ticket-form';
 import Countdown from './countdown';
-import { HeroButtons, StickyBar, TicketButton, PerksLine } from './cta';
+import { HeroButtons, StickyBar, TicketButton, PerksLine, TicketQr } from './cta';
 import ShareButton from './share-button';
 import { INFLUENCE_CONNECT } from '@/lib/dec16/influence-connect';
+import { SHORT_TICKET_LINK } from '@/lib/dec16/payment-link';
+import { SHOW_SHORT_URL_IN_HEADER, SHARE_IMAGE_URL } from '@/lib/dec16/share-options';
 
 const HEADLINE = 'Meet the Right Brand Ambassadors for Your Business';
 
@@ -18,13 +20,13 @@ export const metadata: Metadata = {
       'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
     url: 'https://influencecreators.marketing/dec16',
     type: 'website',
-    images: [{ url: 'https://influencecreators.marketing/dec16-assets/des-event-hero.webp', width: 1500, height: 2000, alt: 'Deseray Marie, host of Influence Connect' }],
+    images: [{ url: SHARE_IMAGE_URL, width: 1200, height: 630, type: 'image/png', alt: 'Influence Connect, Wed Dec 16, 4–7 PM, Serena Pastificio, Boca Raton. Entry $75. Ladies free.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${HEADLINE} — Dec 16`,
     description: 'Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
-    images: ['https://influencecreators.marketing/dec16-assets/des-event-hero.webp'],
+    images: [SHARE_IMAGE_URL],
   },
 };
 
@@ -96,6 +98,11 @@ export default function TicketsPage() {
       </section>
 
       <header className="px-5 pb-6 pt-6">
+        {SHOW_SHORT_URL_IN_HEADER && (
+          <p data-testid="short-link" className="mb-4 text-[15px] font-bold leading-snug tracking-[0.02em] text-[#c9a96e]">
+            Tickets: {SHORT_TICKET_LINK}
+          </p>
+        )}
         <h1 className="font-display font-extrabold leading-[1.02]">
           <span className="block text-[min(38px,calc((100vw-40px)*0.092))] text-[#f4efe6]">Meet the Right</span>
           <span className="mt-1 block whitespace-nowrap text-[min(52px,calc((100vw-40px)*0.117))] font-bold tracking-[0.02em] text-[#c9a96e]">
@@ -147,6 +154,7 @@ export default function TicketsPage() {
         <Countdown />
         <TicketButton className="mt-4" />
         <PerksLine className="mt-2.5 text-center" />
+        <TicketQr className="mt-4" />
       </section>
 
       <div className="ic-rule mx-5" />
