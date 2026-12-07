@@ -24,7 +24,7 @@ export default function SharePage() {
           ))}
         </ol>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/dec16-assets/dec16-story-flyer.png" width={1080} height={1920} alt="Dec 16 Influence Connect story flyer. Press and hold, then Save." className="mt-8 w-full border border-[#c9a96e]/50" style={{ WebkitTouchCallout: 'default' }} />
+        <img src="/dec16-assets/dec16-story-1207.png" width={1080} height={1920} alt="Dec 16 Influence Connect story flyer. Press and hold, then Save." className="mt-8 w-full border border-[#c9a96e]/50" style={{ WebkitTouchCallout: 'default' }} />
       </main>
     </>
   );
