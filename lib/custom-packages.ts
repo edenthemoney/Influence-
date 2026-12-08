@@ -198,6 +198,9 @@ const clampQty = (item: MenuItem, qty?: number) => {
   return Math.min(item.qty.max, Math.max(item.qty.min, n));
 };
 
+/** Round to the nearest $5 so totals read cleanly. */
+const round5 = (n: number) => Math.round(n / 5) * 5;
+
 /** Pure pricing math. Used by the page and re-run on the server, so client prices are never trusted. */
 export function buildQuote(selections: Selection[]): Quote {
   const picked = selections
@@ -219,14 +222,14 @@ export function buildQuote(selections: Selection[]): Quote {
 
   for (const { item } of picked) {
     if (!item.percentOfMonthly) continue;
-    const amount = Math.max(item.minPrice || 0, Math.round((contentMonthly * item.percentOfMonthly) / 100));
+    const amount = Math.max(item.minPrice || 0, round5((contentMonthly * item.percentOfMonthly) / 100));
     lines.push({ id: item.id, name: item.name, detail: '+' + item.percentOfMonthly + '%', billing: 'monthly', amount });
   }
 
   const monthlySubtotal = lines.filter((l) => l.billing === 'monthly').reduce((a, l) => a + l.amount, 0);
   const tier = RULES.bundleDiscounts.find((d) => coreCount >= d.minCoreServices);
   const discountPercent = tier ? tier.percent : 0;
-  const discount = Math.round((monthlySubtotal * discountPercent) / 100);
+  const discount = round5((monthlySubtotal * discountPercent) / 100);
   const monthlyTotal = monthlySubtotal - discount;
   const oneTimeTotal = lines.filter((l) => l.billing === 'one-time').reduce((a, l) => a + l.amount, 0);
   const hasMonthly = coreCount > 0;
