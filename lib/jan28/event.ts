@@ -22,8 +22,8 @@ export const EVENT = {
   calendarFile: '/jan28-assets/influence-connect-jan28.ics',
   pagePath: '/jan28',
   shareUrl: 'https://influencecreators.marketing/jan28',
-  postImage: '/jan28-assets/influence-connect-jan28-post.png',
-  storyImage: '/jan28-assets/influence-connect-jan28-story.jpg',
+  postImage: '/jan28-assets/influence-connect-jan28-post-clean.png',
+  storyImage: '/jan28-assets/influence-connect-jan28-post-clean.jpg',
   movedFrom: 'Moved from Dec 16',
   dress: 'All black, touch of gold',
 } as const;

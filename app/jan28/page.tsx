@@ -10,7 +10,7 @@ const TITLE = `${EVENT.headline} — Jan 28`;
 const DESCRIPTION =
   'Influence Connect, the first of 2027. Thursday, January 28, 2027, 4–7 PM ET at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. General entry $35 through Dec 27, then $49, then $75. Ladies RSVP free.';
 
-const SHARE_IMAGE = 'https://influencecreators.marketing/jan28-assets/influence-connect-jan28-post.png';
+const SHARE_IMAGE = 'https://influencecreators.marketing/jan28-assets/influence-connect-jan28-post-clean.png';
 
 export const dynamic = 'force-dynamic';
 
