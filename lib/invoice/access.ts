@@ -25,11 +25,16 @@ type PreviewPayload = {
 
 const hits = new Map<string, number[]>();
 
+const NON_PRODUCTION_CONTEXTS = new Set(['deploy-preview', 'branch-deploy', 'dev']);
+
+/**
+ * True unless this build was explicitly a Netlify preview, branch deploy, or dev.
+ * CONTEXT is inlined from the build in next.config. Missing or unknown values
+ * are production, so the preview access code cannot open a production site.
+ */
 export function isProductionDeploy(): boolean {
   const context = process.env.CONTEXT;
-  if (context === 'production') return true;
-  if (context === 'deploy-preview' || context === 'branch-deploy' || context === 'dev') return false;
-  return process.env.NODE_ENV === 'production';
+  return !context || !NON_PRODUCTION_CONTEXTS.has(context);
 }
 
 export function accessAvailability() {

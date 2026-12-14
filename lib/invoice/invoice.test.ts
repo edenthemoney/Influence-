@@ -77,6 +77,16 @@ test('preview code cannot authorize a production charge', () => {
     process.env.CONTEXT = 'deploy-preview';
     delete process.env.INVOICE_ACCESS_CODE;
     assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), 'preview');
+    process.env.CONTEXT = 'branch-deploy';
+    assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), 'preview');
+    process.env.CONTEXT = 'dev';
+    assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), 'preview');
+    delete process.env.CONTEXT;
+    assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), null);
+    process.env.CONTEXT = '';
+    assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), null);
+    process.env.CONTEXT = 'staging';
+    assert.equal(authenticateCode(PREVIEW_ACCESS_CODE), null);
   } finally {
     restoreEnv('CONTEXT', previousContext);
     restoreEnv('INVOICE_ACCESS_CODE', previousCode);
@@ -84,6 +94,8 @@ test('preview code cannot authorize a production charge', () => {
 });
 
 test('signed links reject tampering', () => {
+  const previousContext = process.env.CONTEXT;
+  process.env.CONTEXT = 'deploy-preview';
   const draft = normalizeInvoice(baseInput, new Date('2026-12-14T15:00:00Z')) as NormalizedInvoice;
   const token = signPreviewToken(draft);
   const opened = openToken(token);
@@ -94,4 +106,5 @@ test('signed links reject tampering', () => {
   const stripeOpened = openToken(stripeToken);
   assert.deepEqual(stripeOpened, { kind: 'stripe', invoiceId: 'in_1234567890abcDEF' });
   assert.throws(() => openToken('s~in_1234567890abcDEF~forgedsignaturevalue1'));
+  restoreEnv('CONTEXT', previousContext);
 });
