@@ -120,6 +120,7 @@ export default function AdminDashboard() {
               <span className="text-3xl font-bold gradient-text tracking-tight">ADMIN</span>
             </div>
             <div className="flex items-center space-x-4">
+              <a href="/admin/talent" className="inline-flex min-h-[44px] items-center text-sm font-bold text-[#c9a96e]">Talent</a>
               <Button 
                 variant="ghost" 
                 onClick={fetchOrders}
