@@ -9,7 +9,7 @@ type Urls = Record<CheckoutTier, string | null>;
 const LADDER: { tier: GeneralTierId; dollars: number; when: string }[] = [
   { tier: 'early', dollars: 35, when: 'Through Sun Dec 27, 11:59 PM ET' },
   { tier: 'mid', dollars: 49, when: 'Mon Dec 28 through Sun Jan 10, 11:59 PM ET' },
-  { tier: 'door', dollars: 75, when: 'Mon Jan 11 through Thu Jan 28, 7:00 PM ET' },
+  { tier: 'door', dollars: 75, when: 'Mon Jan 11 through Thu Jan 28, 8:00 PM ET' },
 ];
 
 const goldBtn =

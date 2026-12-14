@@ -1,5 +1,15 @@
 /** @type {import('next').NextConfig} */
+
+// Read once, when this file loads during `next build`. Netlify functions do not
+// receive CONTEXT at runtime, so a missing value stays production and /tix stays
+// on /dec16. Branch deploys and deploy previews set CONTEXT at build time.
+const DEPLOY_CONTEXT = process.env.CONTEXT || 'production';
+const TIX_DESTINATION = DEPLOY_CONTEXT === 'production' ? '/dec16' : '/jan28';
+
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_DEPLOY_CONTEXT: DEPLOY_CONTEXT,
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
@@ -16,9 +26,9 @@ const nextConfig = {
       { source: '/tickets/success', destination: '/dec16/success', statusCode: 301 },
       { source: '/tickets/:path*', destination: '/dec16', statusCode: 301 },
       { source: '/t', destination: '/dec16', statusCode: 301 },
-      // /tix stays on the live Dec 16 page in production. Branch deploys, deploy
-      // previews, and local dev send it to the Jan 28 preview. 302 so it can move again.
-      { source: '/tix', destination: process.env.CONTEXT === 'production' ? '/dec16' : '/jan28', statusCode: 302 },
+      // Literal from DEPLOY_CONTEXT above. Production, and any build that does not
+      // set CONTEXT, keep /tix on /dec16. 302 so it can move again.
+      { source: '/tix', destination: TIX_DESTINATION, statusCode: 302 },
       { source: '/share', destination: '/dec16/share', statusCode: 301 },
       { source: '/nov18', destination: '/dec16', statusCode: 301 },
       { source: '/nov18/:path*', destination: '/dec16/:path*', statusCode: 301 },

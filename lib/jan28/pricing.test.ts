@@ -40,11 +40,11 @@ if (firstDoor.status === 'open') {
   assert.equal(firstDoor.next, null);
 }
 
-const duringEvent = at('2027-01-28T18:59:59-05:00');
+const duringEvent = at('2027-01-28T19:59:59-05:00');
 assert.equal(duringEvent.status, 'open');
 if (duringEvent.status === 'open') assert.equal(duringEvent.tier, 'door');
 
-const ended = at('2027-01-28T19:00:00-05:00');
+const ended = at('2027-01-28T20:00:00-05:00');
 assert.equal(ended.status, 'ended');
 
 console.log('jan28 pricing ok');

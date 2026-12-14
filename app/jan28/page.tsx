@@ -8,7 +8,7 @@ import { priceState } from '@/lib/jan28/pricing';
 
 const TITLE = `${EVENT.headline} — Jan 28`;
 const DESCRIPTION =
-  'Influence Connect, the first of 2027. Thursday, January 28, 2027, 4–7 PM ET at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. General entry $35 through Dec 27, then $49, then $75. Ladies RSVP free.';
+  `Influence Connect, the first of 2027. ${EVENT.dateLong}, ${EVENT.time} at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. General entry $35 through Dec 27, then $49, then $75. Ladies RSVP free.`;
 
 const SHARE_IMAGE = 'https://influencecreators.marketing/jan28-assets/influence-connect-jan28-post-clean.png';
 
@@ -17,11 +17,14 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: `${TITLE} | Influence` },
   description: DESCRIPTION,
-  robots: process.env.CONTEXT === 'production' ? { index: true, follow: true } : { index: false, follow: false },
+  robots:
+    (process.env.NEXT_PUBLIC_DEPLOY_CONTEXT || 'production') === 'production'
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
   alternates: { canonical: EVENT.shareUrl },
   openGraph: {
     title: TITLE,
-    description: 'Thu, Jan 28, 2027, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie.',
+    description: `Thu, Jan 28, 2027, ${EVENT.time} at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie.`,
     url: EVENT.shareUrl,
     type: 'website',
     images: [
@@ -30,14 +33,14 @@ export const metadata: Metadata = {
         width: 1080,
         height: 1350,
         type: 'image/png',
-        alt: 'Influence Connect, Thu Jan 28, 4–7 PM, Serena Pastificio, Boca Raton, hosted by Deseray Marie',
+        alt: `Influence Connect, Thu Jan 28, ${EVENT.time}, Serena Pastificio, Boca Raton, hosted by Deseray Marie`,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
-    description: 'Thu, Jan 28, 2027, 4–7 PM ET. Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie.',
+    description: `Thu, Jan 28, 2027, ${EVENT.time}. Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie.`,
     images: [SHARE_IMAGE],
   },
 };
@@ -55,8 +58,8 @@ export default function Jan28Page() {
     '@type': 'Event',
     name: `${EVENT.name}: ${EVENT.headline}`,
     description: DESCRIPTION,
-    startDate: '2027-01-28T16:00:00-05:00',
-    endDate: '2027-01-28T19:00:00-05:00',
+    startDate: EVENT.startDate,
+    endDate: EVENT.endDate,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventRescheduled',
     previousStartDate: '2026-12-16T16:00:00-05:00',
@@ -83,7 +86,7 @@ export default function Jan28Page() {
         priceCurrency: 'USD',
         availability: now.status === 'open' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
         url: EVENT.shareUrl,
-        priceValidUntil: '2027-01-28T19:00:00-05:00',
+        priceValidUntil: EVENT.endDate,
       },
     ],
   };
@@ -96,7 +99,7 @@ export default function Jan28Page() {
         <div className="j28-flyer">
           <img
             src={EVENT.postImage}
-            alt="Influence Connect flyer. Thu Jan 28, 4–7 PM, Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie."
+            alt={`Influence Connect flyer. Thu Jan 28, ${EVENT.time}, Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie.`}
             width={1080}
             height={1350}
             fetchPriority="high"

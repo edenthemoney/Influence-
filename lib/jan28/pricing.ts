@@ -5,8 +5,8 @@ export const DOOR_DOLLARS = 75;
 
 export const EARLY_END_STAMP = 20261227235959;
 export const MID_END_STAMP = 20270110235959;
-/** Sales stop when the event ends, 7:00 PM ET on Jan 28, 2027. */
-export const EVENT_END_STAMP = 20270128190000;
+/** Sales stop when the event ends, 8:00 PM ET on Jan 28, 2027. */
+export const EVENT_END_STAMP = 20270128200000;
 
 export type GeneralTierId = 'early' | 'mid' | 'door';
 export type CheckoutTier = GeneralTierId | 'vip';
@@ -81,7 +81,7 @@ export function priceState(now: Date): PriceState {
       dollars: DOOR_DOLLARS,
       cents: DOOR_DOLLARS * 100,
       label: 'Door',
-      through: 'Thu Jan 28, 7:00 PM ET',
+      through: 'Thu Jan 28, 8:00 PM ET',
       next: null,
       strikeDoor: false,
     };
