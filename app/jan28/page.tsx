@@ -8,7 +8,7 @@ import { priceState } from '@/lib/jan28/pricing';
 
 const TITLE = `${EVENT.headline} — Jan 28`;
 const DESCRIPTION =
-  `Influence Connect, the first of 2027. ${EVENT.dateLong}, ${EVENT.time} at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. General entry $35 through Dec 27, then $49, then $75. Ladies RSVP free.`;
+  `Influence Connect, the first of 2027. ${EVENT.dateLong}, ${EVENT.time} at Serena Pastificio, 301 Plaza Real, Mizner Park, Boca Raton. Hosted by Deseray Marie. Gentlemen $35 through Dec 27, then $49, then $75. Ladies RSVP free.`;
 
 const SHARE_IMAGE = 'https://influencecreators.marketing/jan28-assets/influence-connect-jan28-post-clean.png';
 
@@ -81,7 +81,7 @@ export default function Jan28Page() {
       { '@type': 'Offer', name: 'Ladies & Brand Ambassadors RSVP', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: EVENT.shareUrl },
       {
         '@type': 'Offer',
-        name: now.status === 'open' ? now.label : 'General entry',
+        name: 'Gentlemen',
         price: now.status === 'open' ? String(now.dollars) : '75',
         priceCurrency: 'USD',
         availability: now.status === 'open' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',

@@ -110,7 +110,7 @@ export default function Tickets({
     <>
       <section id="tickets" data-testid="price-ladder" className="px-5 pb-8 pt-6" aria-labelledby="price-heading">
         <h2 id="price-heading" className="text-[15px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">
-          General entry
+          Gentlemen
         </h2>
         {open ? (
           <>
@@ -143,7 +143,7 @@ export default function Tickets({
             <div className="mt-5">
               <BuyButton
                 tier={open.tier}
-                label={`Buy · $${open.dollars}`}
+                label={`Gentlemen · $${open.dollars}`}
                 url={urls[open.tier]}
                 testMode={testMode}
                 busy={busy === open.tier}
@@ -159,7 +159,7 @@ export default function Tickets({
           <p className="text-[15px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">VIP · {VIP_SEATS} seats</p>
           <p className="mt-2 text-[56px] font-black leading-none text-[#c9a96e]">${vipDollars}</p>
           <p className="mt-2 text-[16px] font-black uppercase tracking-[0.06em] text-[#f4efe6]">Price not final · $125–$150</p>
-          <p className="mt-2 text-[17px] font-bold leading-snug text-[#f4efe6]">30-minute session with Eden. Includes general entry.</p>
+          <p className="mt-2 text-[17px] font-bold leading-snug text-[#f4efe6]">30-minute session with Eden. Includes the gentlemen ticket.</p>
           {open && (
             <div className="mt-4">
               <BuyButton
@@ -194,7 +194,7 @@ export default function Tickets({
           {open ? (
             <BuyButton
               tier={open.tier}
-              label={`Buy · $${open.dollars}`}
+              label={`Gentlemen · $${open.dollars}`}
               url={urls[open.tier]}
               testMode={testMode}
               busy={busy === open.tier}
