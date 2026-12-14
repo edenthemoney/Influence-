@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Influence//Influence Connect//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:influence-connect-jan28@influencecreators.marketing
+DTSTAMP:20261214T000000Z
+DTSTART:20270128T220000Z
+DTEND:20270129T010000Z
+SUMMARY:Influence Connect
+DESCRIPTION:The first Influence Connect of 2027. Hosted by Deseray Marie. Dress: all black\, touch of gold. Ladies and brand ambassadors RSVP free. Moved from Dec 16.
+LOCATION:Serena Pastificio\, 301 Plaza Real\, Mizner Park\, Boca Raton\, FL 33432
+URL:https://influencecreators.marketing/jan28
+END:VEVENT
+END:VCALENDAR

@@ -86,6 +86,13 @@ export default function TicketsPage() {
 
       {/* First screen: Des in a real setting + event name, date, venue, host, above the Entry bar. */}
       <section className="ic-invite ic-e" aria-label="Influence Connect">
+        <a
+          href="/jan28"
+          data-testid="moved-notice"
+          className="flex min-h-14 shrink-0 items-center justify-center bg-[#c9a96e] px-4 text-center text-[16px] font-black leading-tight text-[#0b0a08]"
+        >
+          Moved to Thu Jan 28 →
+        </a>
         <div className="ic-invite-photo ic-e-photo">
           <img src="/dec16-assets/dec16-flyer-hero.webp" alt="Influence Connect flyer: Wed Dec 16, 4–7 PM, Serena Pastificio, Boca Raton, hosted by Deseray Marie" width={1080} height={1350} fetchPriority="high" decoding="async" className="h-full w-full object-contain object-center" />
         </div>

@@ -6,6 +6,7 @@ import LeadCapturePopup from './LeadCapturePopup';
 // Pages where an auto-popup would interrupt an active conversion flow.
 const EXCLUDED = [
   '/dec16',
+  '/jan28',
   '/start',
   '/music-video-booking',
   '/quote',
