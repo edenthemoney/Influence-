@@ -1,6 +1,6 @@
 import { mkdir, readFile, rename, writeFile } from 'fs/promises';
 import path from 'path';
-import { isPreviewContext } from './auth';
+import { blobsRequiredError, isMissingBlobsConfig, isPreviewContext, onReadOnlyHost } from './runtime';
 import { emptyState, normalizeState, seedPreview } from './logic';
 import type { BoardState } from './types';
 
@@ -17,10 +17,6 @@ function locked<T>(fn: () => Promise<T>): Promise<T> {
   const run = chain.then(fn, fn);
   chain = run.then(() => undefined, () => undefined);
   return run;
-}
-
-function useBlobs(): boolean {
-  return process.env.NETLIFY === 'true' || process.env.USE_NETLIFY_BLOBS === '1';
 }
 
 function stateKey(): string {
@@ -43,15 +39,30 @@ async function readDisk(): Promise<Loaded> {
   }
 }
 
+function refuseDisk(reason: string): never {
+  throw new Error(`Talent storage cannot use the local disk (${reason}). This host must use Netlify Blobs.`);
+}
+
 async function writeDisk(state: BoardState, etag?: string): Promise<boolean> {
+  if (onReadOnlyHost()) refuseDisk('read-only host');
+  const dest = filePath();
+  if (dest.startsWith('/var/task') || dest.startsWith('/var/runtime')) refuseDisk(dest);
   const current = await readDisk();
   if ((current.etag || '') !== (etag || '')) return false;
   const nextEtag = String((Number(etag || '0') || 0) + 1);
-  const dest = filePath();
-  await mkdir(path.dirname(dest), { recursive: true });
-  const tmp = `${dest}.${process.pid}.tmp`;
-  await writeFile(tmp, JSON.stringify({ etag: nextEtag, state }));
-  await rename(tmp, dest);
+  try {
+    await mkdir(path.dirname(dest), { recursive: true });
+    const tmp = `${dest}.${process.pid}.tmp`;
+    await writeFile(tmp, JSON.stringify({ etag: nextEtag, state }));
+    await rename(tmp, dest);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code || '';
+    const lambdaPath = dest.startsWith('/var/task') || process.cwd().startsWith('/var/task');
+    const readOnly = code === 'EROFS' || code === 'EACCES' || code === 'EPERM';
+    const missingOnLambda = (code === 'ENOENT' || code === 'ENOTDIR') && lambdaPath;
+    if (readOnly || missingOnLambda) refuseDisk(code || 'read-only');
+    throw error;
+  }
   return true;
 }
 
@@ -73,17 +84,39 @@ async function writeBlobs(state: BoardState, etag?: string): Promise<boolean> {
   return result.modified;
 }
 
+async function connectBlobs(): Promise<void> {
+  await blobStore();
+}
+
 async function readRaw(): Promise<Loaded> {
-  if (useBlobs()) {
+  if (onReadOnlyHost()) {
     backend = 'blobs';
-    return readBlobs();
+    try {
+      return await readBlobs();
+    } catch (error) {
+      throw blobsRequiredError(error);
+    }
   }
-  backend = 'file';
-  return readDisk();
+  try {
+    await connectBlobs();
+    backend = 'blobs';
+    return await readBlobs();
+  } catch (error) {
+    if (!isMissingBlobsConfig(error)) throw error;
+    backend = 'file';
+    return readDisk();
+  }
 }
 
 async function writeRaw(state: BoardState, etag?: string): Promise<boolean> {
-  if (backend === 'blobs') return writeBlobs(state, etag);
+  if (backend === 'blobs' || onReadOnlyHost()) {
+    backend = 'blobs';
+    try {
+      return await writeBlobs(state, etag);
+    } catch (error) {
+      throw blobsRequiredError(error);
+    }
+  }
   return writeDisk(state, etag);
 }
 
@@ -101,7 +134,8 @@ async function ensureSeed(loaded: Loaded): Promise<Loaded> {
 }
 
 export function persistenceKind(): 'blobs' | 'file' {
-  return useBlobs() ? 'blobs' : 'file';
+  if (backend === 'blobs' || onReadOnlyHost()) return 'blobs';
+  return 'file';
 }
 
 export async function update<T = Outcome>(mutator: (state: BoardState) => { state: BoardState; result: T }): Promise<T> {

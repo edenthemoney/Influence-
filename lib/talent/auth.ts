@@ -1,16 +1,11 @@
 import { timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
+import { isPreviewContext } from './runtime';
 
 export const PREVIEW_ADMIN_CODE = 'ICM-BOARD-4R8M';
 const COOKIE = 'talent_session';
 
-export function isPreviewContext(): boolean {
-  const ctx = process.env.CONTEXT || '';
-  if (ctx === 'production') return false;
-  if (ctx === 'branch-deploy' || ctx === 'deploy-preview' || ctx === 'dev') return true;
-  if (process.env.NETLIFY === 'true') return false;
-  return process.env.NODE_ENV !== 'production';
-}
+export { isPreviewContext };
 
 function sameSecret(input: string, expected: string): boolean {
   const a = Buffer.from(input);
