@@ -25,7 +25,7 @@ export const EVENT = {
   pagePath: '/jan28',
   shareUrl: 'https://influencecreators.marketing/jan28',
   postImage: '/jan28-assets/influence-connect-jan28-post-clean.png',
-  storyImage: '/jan28-assets/influence-connect-jan28-post-clean.jpg',
+  storyImage: '/jan28-assets/influence-connect-jan28-story.jpg',
   movedFrom: 'Moved from Dec 16',
   dress: 'All black, touch of gold',
 } as const;

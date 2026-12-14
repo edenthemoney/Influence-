@@ -11,7 +11,7 @@ function preload() {
   fetch(FLYER)
     .then((r) => r.blob())
     .then((b) => {
-      flyerFile = new File([b], 'influence-connect-jan28-post-clean.jpg', { type: 'image/jpeg' });
+      flyerFile = new File([b], 'influence-connect-jan28-story.jpg', { type: 'image/jpeg' });
     })
     .catch(() => {});
 }
