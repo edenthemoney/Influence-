@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { VIP_SEATS } from '@/lib/jan28/event';
-import { DOOR_DOLLARS, priceState, type CheckoutTier, type GeneralTierId, type PriceState } from '@/lib/jan28/pricing';
+import { priceState, type CheckoutTier, type GeneralTierId, type PriceState } from '@/lib/jan28/pricing';
 
 type Urls = Record<CheckoutTier, string | null>;
 
@@ -114,14 +114,7 @@ export default function Tickets({
         </h2>
         {open ? (
           <>
-            <div className="mt-3 flex items-end gap-3">
-              {open.strikeDoor && (
-                <p className="pb-1 text-[32px] font-black leading-none text-[#f4efe6]/55 line-through decoration-[3px]">
-                  ${DOOR_DOLLARS}
-                </p>
-              )}
-              <p className="text-[64px] font-black leading-none tracking-[-0.03em] text-[#c9a96e]">${open.dollars}</p>
-            </div>
+            <p className="mt-3 text-[64px] font-black leading-none tracking-[-0.03em] text-[#c9a96e]">${open.dollars}</p>
             <p className="mt-2 text-[20px] font-black uppercase tracking-[0.08em] text-[#f4efe6]">{open.label}</p>
             <p className="mt-1 text-[17px] font-bold leading-snug text-[#f4efe6]">Through {open.through.replace(/^Through /, '')}</p>
             {open.next && (
