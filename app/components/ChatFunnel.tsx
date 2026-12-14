@@ -50,7 +50,7 @@ export default function ChatFunnel() {
   }, [messages]);
 
   // Hide on booking page so it doesn't overlap the sticky checkout button
-  if (pathname === '/model-booking') return null;
+  if (pathname === '/model-booking' || pathname === '/build') return null;
 
   const addMessage = (from: 'bot' | 'user', text: string) => {
     setMessages(prev => [...prev, { from, text }]);
