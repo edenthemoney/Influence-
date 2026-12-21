@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: { absolute: "Music Video Creators for Hire | Miami | Influence | Influence Marketing" },
   description: "Book professional music video creators in Miami. Our creators has appeared in videos for Sean Paul, Trippie Redd, Kodak Black, French Montana & more. 17M+ combined views.",
   keywords: "music video creators, music video girls, hire creators for music video, music video creators Miami, video vixens Miami",
-  alternates: { canonical: "https://influencecreators.marketing" },
+  alternates: { canonical: "https://influencecreators.marketing/music-video-creators" },
   openGraph: {
     title: "Music Video Creators for Hire | Influence",
     description: "Professional music video creators with credits including Sean Paul, Trippie Redd, Kodak Black. From $450.",

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/hire-tiktok-influencers' },
   title: 'Hire Tiktok Influencers — Cast & Promote Fast | Influence',
   description: 'Book verified creators for your music video and get creators to promote your song on TikTok & Instagram.',
 };

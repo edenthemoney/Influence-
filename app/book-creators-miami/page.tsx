@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check, Users, Star, MapPin, Camera, Sparkles, Film, Play } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/book-creators-miami' },
   title: 'Book Creators in Miami | Hire a Creator for Any Project | Influence Marketplace',
   description: 'Book professional creators in Miami for music videos, photoshoots, events, commercials, UGC, and brand campaigns. From $450. Same-week availability across South Florida.',
   keywords: 'book creators miami, hire creators miami, creators for hire miami, hire a creator, book a creator, miami creators, book creator south florida',

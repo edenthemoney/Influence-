@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { ticketBaseUrl } from '@/lib/dec16/influence-connect';
-import { STRIPE_ACCOUNT_ID, vipPriceDollars } from '@/lib/jan28/config';
+import { STRIPE_ACCOUNT_ID, vipPriceConfigured, vipPriceDollars } from '@/lib/jan28/config';
 import { generalTierAmount, priceState, type GeneralTierId } from '@/lib/jan28/pricing';
 
 export const dynamic = 'force-dynamic';
@@ -36,6 +36,9 @@ export async function POST(req: Request) {
   }
   if (tier !== 'vip' && tier !== now.tier) {
     return NextResponse.json({ error: 'That price is not the current price.' }, { status: 400 });
+  }
+  if (tier === 'vip' && !vipPriceConfigured()) {
+    return NextResponse.json({ error: 'VIP checkout is not available.' }, { status: 400 });
   }
 
   const stripe = new Stripe(key, { apiVersion: '2024-04-10' });

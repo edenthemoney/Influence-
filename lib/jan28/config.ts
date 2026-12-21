@@ -11,7 +11,7 @@
 // The Dec 16 Payment Link is not used here.
 
 import type { CheckoutTier } from './pricing';
-import { VIP_PRICE_DEFAULT_DOLLARS, VIP_PRICE_MAX_DOLLARS, VIP_PRICE_MIN_DOLLARS } from './event';
+import { VIP_PRICE_DEFAULT_DOLLARS } from './event';
 
 export const STRIPE_ACCOUNT_ID = 'acct_1TOWINLibar2Zpvv';
 
@@ -40,12 +40,19 @@ export function checkoutUrl(tier: CheckoutTier): string | null {
   return httpsUrl(process.env[URL_ENV[tier]]);
 }
 
+/** True only when the VIP price env var is a positive whole number of dollars. */
+export function vipPriceConfigured(): boolean {
+  const raw = process.env.NEXT_PUBLIC_JAN28_VIP_PRICE_DOLLARS?.trim();
+  if (!raw) return false;
+  const n = Number(raw);
+  return Number.isInteger(n) && n > 0;
+}
+
 export function vipPriceDollars(): number {
   const raw = process.env.NEXT_PUBLIC_JAN28_VIP_PRICE_DOLLARS?.trim();
   if (!raw) return VIP_PRICE_DEFAULT_DOLLARS;
   const n = Number(raw);
-  if (!Number.isInteger(n)) return VIP_PRICE_DEFAULT_DOLLARS;
-  if (n < VIP_PRICE_MIN_DOLLARS || n > VIP_PRICE_MAX_DOLLARS) return VIP_PRICE_DEFAULT_DOLLARS;
+  if (!Number.isInteger(n) || n <= 0) return VIP_PRICE_DEFAULT_DOLLARS;
   return n;
 }
 

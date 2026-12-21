@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { VIP_SEATS } from '@/lib/jan28/event';
+import { trackEvent } from '@/lib/analytics';
 import { priceState, type CheckoutTier, type GeneralTierId, type PriceState } from '@/lib/jan28/pricing';
 
 type Urls = Record<CheckoutTier, string | null>;
@@ -19,10 +20,12 @@ export default function Tickets({
   urls,
   testMode,
   vipDollars,
+  vipPriceSet,
 }: {
   urls: Urls;
   testMode: boolean;
   vipDollars: number;
+  vipPriceSet: boolean;
 }) {
   const [state, setState] = useState<PriceState>(() => priceState(new Date()));
   const [ticketsVisible, setTicketsVisible] = useState(false);
@@ -81,8 +84,18 @@ export default function Tickets({
     };
   }, []);
 
+  function trackCheckout(tier: CheckoutTier, value: number) {
+    trackEvent('begin_checkout', {
+      event_category: 'tickets',
+      tier,
+      value,
+      currency: 'USD',
+    });
+  }
+
   async function startTest(tier: CheckoutTier) {
     if (busy) return;
+    trackCheckout(tier, tier === 'vip' ? vipDollars : openValue());
     setError('');
     setBusy(tier);
     try {
@@ -105,6 +118,9 @@ export default function Tickets({
   }
 
   const open = state.status === 'open' ? state : null;
+  function openValue() {
+    return state.status === 'open' ? state.dollars : 0;
+  }
 
   return (
     <>
@@ -141,6 +157,7 @@ export default function Tickets({
                 testMode={testMode}
                 busy={busy === open.tier}
                 onTest={() => startTest(open.tier)}
+                onCheckout={() => trackCheckout(open.tier, open.dollars)}
               />
             </div>
           </>
@@ -149,11 +166,10 @@ export default function Tickets({
         )}
 
         <div className="mt-8 border border-[#c9a96e] px-4 py-4" data-testid="vip-tier">
-          <p className="text-[15px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">VIP · {VIP_SEATS} seats</p>
-          <p className="mt-2 text-[56px] font-black leading-none text-[#c9a96e]">${vipDollars}</p>
-          <p className="mt-2 text-[16px] font-black uppercase tracking-[0.06em] text-[#f4efe6]">Price not final · $125–$150</p>
+          <p className="text-[15px] font-bold uppercase tracking-[0.14em] text-[#c9a96e]">VIP · Limited to {VIP_SEATS}</p>
+          {vipPriceSet && <p className="mt-2 text-[56px] font-black leading-none text-[#c9a96e]">${vipDollars}</p>}
           <p className="mt-2 text-[17px] font-bold leading-snug text-[#f4efe6]">30-minute session with Eden. Includes the gentlemen ticket.</p>
-          {open && (
+          {open && vipPriceSet && (
             <div className="mt-4">
               <BuyButton
                 tier="vip"
@@ -162,6 +178,7 @@ export default function Tickets({
                 testMode={testMode}
                 busy={busy === 'vip'}
                 onTest={() => startTest('vip')}
+                onCheckout={() => trackCheckout('vip', vipDollars)}
               />
             </div>
           )}
@@ -192,6 +209,7 @@ export default function Tickets({
               testMode={testMode}
               busy={busy === open.tier}
               onTest={() => startTest(open.tier)}
+              onCheckout={() => trackCheckout(open.tier, open.dollars)}
               tabIndex={showBar ? 0 : -1}
             />
           ) : (
@@ -210,6 +228,7 @@ function BuyButton({
   testMode,
   busy,
   onTest,
+  onCheckout,
   tabIndex,
 }: {
   tier: CheckoutTier;
@@ -218,11 +237,12 @@ function BuyButton({
   testMode: boolean;
   busy: boolean;
   onTest: () => void;
+  onCheckout: () => void;
   tabIndex?: number;
 }) {
   if (url) {
     return (
-      <a href={url} tabIndex={tabIndex} data-testid={`buy-${tier}`} className={goldBtn}>
+      <a href={url} tabIndex={tabIndex} data-testid={`buy-${tier}`} className={goldBtn} onClick={onCheckout}>
         <span className="text-[18px] font-black uppercase leading-none tracking-[0.08em]">{label} →</span>
       </a>
     );

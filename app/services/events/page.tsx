@@ -8,6 +8,7 @@ import MobileNav from '../../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services/events' },
   title: 'Event Creators Miami — Party Creators & Event Hosting Florida | Influence',
   description: 'Miami event creators. Book professional creators for events, clubs, parties, brand activations in Miami, Fort Lauderdale, Boca Raton, Palm Beach. Same-week booking available.',
   openGraph: {

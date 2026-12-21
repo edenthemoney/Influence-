@@ -1,6 +1,7 @@
 import PersonaLanding from '../components/PersonaLanding';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/ugc-content' },
   title: 'Paid Instagram Shoutouts & Social Media Promo | UGC Creators — Influence Marketplace',
   description: 'Get paid Instagram shoutouts, social media promo, and authentic UGC content from verified creators. Product reviews, testimonial videos, and branded reels. From $750.',
   openGraph: {

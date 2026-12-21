@@ -19,6 +19,7 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/ugc-creators-florida' },
   title: 'UGC Creators in Florida | Hire UGC Content Creators | Influence',
   description: 'Hire professional UGC creators in Florida for TikTok, Instagram Reels, and brand content. Authentic, high-converting content that outperforms traditional ads. From $750.',
   keywords: 'UGC creators Florida, hire UGC creator, UGC content creator Miami, user generated content Florida, TikTok creators Florida',

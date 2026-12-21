@@ -7,6 +7,7 @@ import MobileNav from '../../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services/content' },
   title: 'Social Media Content & Music Reactions Miami — UGC Marketplace Florida | Influence',
   description: 'Miami UGC marketplace. Beautiful creators create branded reels, TikToks, and music reactions. Serving Miami, Fort Lauderdale, Boca Raton, Palm Beach, and nationwide. From $750.',
   openGraph: {

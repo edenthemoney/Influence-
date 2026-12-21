@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check, Users, Star, Camera, Clock, Palette } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/creators-for-photoshoot' },
   title: 'Hire Creators for Photoshoot | Professional Photo & Fashion Creators | Miami',
   description: 'Book professional creators for your photoshoot in South Florida. Fashion, product, lifestyle, editorial, and brand photography. From $600. Same-week availability.',
   keywords: 'hire creators for photoshoot, photoshoot creators miami, creators for photography, fashion creators for hire, product photoshoot creators, book creator for shoot',

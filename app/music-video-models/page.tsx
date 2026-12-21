@@ -19,6 +19,7 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/music-video-models' },
   title: 'Music Video Models for Hire | Miami | Influence Models Agency',
   description: 'Book professional music video models in Miami. Our talent has appeared in videos for Sean Paul, Trippie Redd, Kodak Black, French Montana & more. 17M+ combined views.',
   keywords: 'music video models, music video girls, hire models for music video, music video models Miami, video vixens Miami',

@@ -37,6 +37,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   return {
     title: 'Influencer Profile | Influence',
     description: 'Book top creators and influencers for music videos, brand campaigns, and content creation.',
+    alternates: { canonical: `https://influencecreators.marketing/influencer/${params.id}` },
   };
 }
 

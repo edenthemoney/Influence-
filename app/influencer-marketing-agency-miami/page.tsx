@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check, Award, Users, TrendingUp, Globe, Zap } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/influencer-marketing-agency-miami' },
   title: 'Influencer Marketing Agency Miami | Influence Models Agency',
   description: 'Miami\'s premier influencer marketing agency. Full-service campaigns, talent booking, UGC creation, and brand partnerships. 15+ vetted models. Celebrity-level credits.',
   keywords: 'influencer marketing agency Miami, Miami marketing agency, influencer agency Florida, social media marketing Miami, brand ambassador agency Miami',

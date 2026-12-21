@@ -1,6 +1,7 @@
 import PersonaLanding from '../components/PersonaLanding';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/label-campaigns' },
   title: 'Label Campaigns & Large-Scale Music Videos | Influencer Marketplace Miami — Influence Marketplace',
   description: 'Full-service label campaigns and large-scale music video productions with 10 to 100+ verified creators. Influencer marketplace in Miami. From $8,500.',
   openGraph: {

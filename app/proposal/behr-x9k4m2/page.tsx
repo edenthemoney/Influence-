@@ -3,6 +3,7 @@ import { Check, Music, Users, TrendingUp, Globe, Mail, Phone } from 'lucide-reac
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/proposal/behr-x9k4m2' },
   robots: 'noindex, nofollow',
   title: 'Campaign Proposal — Behr | Influence',
 };

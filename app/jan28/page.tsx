@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Tickets from './tickets';
 import RsvpForm from './rsvp-form';
 import ShareButton from './share-button';
-import { checkoutUrl, testCheckoutAvailable, vipPriceDollars, type CheckoutTier } from '@/lib/jan28/config';
+import { checkoutUrl, testCheckoutAvailable, vipPriceConfigured, vipPriceDollars, type CheckoutTier } from '@/lib/jan28/config';
 import { EVENT, PERKS } from '@/lib/jan28/event';
 import { priceState } from '@/lib/jan28/pricing';
 
@@ -131,7 +131,7 @@ export default function Jan28Page() {
         </p>
       </header>
 
-      <Tickets urls={urls} testMode={testCheckoutAvailable()} vipDollars={vipPriceDollars()} />
+      <Tickets urls={urls} testMode={testCheckoutAvailable()} vipDollars={vipPriceDollars()} vipPriceSet={vipPriceConfigured()} />
 
       <div className="px-5 pb-6">
         <ShareButton />
