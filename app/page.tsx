@@ -45,6 +45,7 @@ export const metadata: Metadata = {
     description: "South Florida creator marketplace and creator marketing platform. Connect with creators for UGC, music videos, brand campaigns, events, and social media campaigns.",
     url: "https://influencecreators.marketing",
   },
+  alternates: { canonical: "https://influencecreators.marketing/" },
 };
 
 // Homepage (was preview option E): the live cinematic hero, then a phone that shows the visitor's own

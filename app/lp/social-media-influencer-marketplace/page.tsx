@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/social-media-influencer-marketplace' },
   title: 'Social Media Influencer Marketplace for Your Brand | Influence',
   description: 'Verified creators deliver scroll-stopping content — reels, reviews & campaigns — ready to post in 48 hours.',
 };

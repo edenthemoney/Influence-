@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/hire-bottle-girls-boynton-beach' },
   title: 'Hire Bottle Girls Boynton Beach — Book in 24 Hours | Influence',
   description: 'Professional bottle girls, hostesses and VIP creators for clubs, private events and brand activations across South Florida.',
 };

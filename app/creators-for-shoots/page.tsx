@@ -1,6 +1,7 @@
 import PersonaLanding from '../components/PersonaLanding';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/creators-for-shoots' },
   title: 'Creators for Photoshoot | Hire Creators for Shoots Miami — Influence Marketplace',
   description: 'Hire creators for photoshoots, fashion editorials, lookbooks, and e-commerce in South Florida. Professional creators for brand shoots and creative projects. From $600.',
   openGraph: {

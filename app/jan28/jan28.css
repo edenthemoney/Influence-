@@ -1,0 +1,49 @@
+/* Jan 28 ticket page. Same black and gold as /dec16. Bold Satoshi. No dark overlay on photos. */
+.j28 {
+  --j28-sticky: calc(8rem + env(safe-area-inset-bottom, 0px));
+  font-family: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 700;
+}
+
+.j28 .font-display {
+  font-weight: 700;
+  font-style: normal;
+}
+
+.j28-screen {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--j28-sticky));
+  max-height: calc(100dvh - var(--j28-sticky));
+  overflow: hidden;
+  background: #000;
+}
+
+.j28-flyer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.j28-flyer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.j28-facts {
+  flex: 0 0 auto;
+  padding: 0.65rem 1.25rem 0.75rem;
+}
+
+.j28-face {
+  object-fit: cover;
+  object-position: center 12%;
+}

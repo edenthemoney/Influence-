@@ -7,6 +7,7 @@ import { Target, Zap, Users, TrendingUp, Award, ChevronRight, Wine } from 'lucid
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/about' },
   title: 'About Influence — South Florida Creator Marketing Marketplace',
   description: 'Meet the founders of Influence, a South Florida-based creator marketing marketplace. Eden Roy and Deseray Marie connect brands, artists, and businesses with elite influencers for UGC content, music promotion, event hosting, and more.',
   openGraph: {

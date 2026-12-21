@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Check, Users, Star, MapPin, Clock, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/event-creators-miami' },
   title: 'Event Creators for Hire in Miami | Promo Girls & Party Creators',
   description: 'Hire event creators and promo girls in Miami for club nights, brand activations, parties, grand openings, and VIP events. $95/hr per model (4-hour minimum). Same-week booking.',
   keywords: 'event creators for hire, hire creators for event, hire creators for party, promo girls miami, event creators miami, party creators miami, promotional creators florida',

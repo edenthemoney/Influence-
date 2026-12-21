@@ -7,6 +7,7 @@ import MobileNav from '../../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services/shoots' },
   title: 'Book Creators for Shoots & Music Videos — Influence Marketplace | South Florida',
   description: 'Professional creators for music videos, brand shoots, fashion editorials, and commercial productions in South Florida. Same-week booking available.',
   openGraph: {

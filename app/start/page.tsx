@@ -7,6 +7,7 @@ import QuickLead from '../components/QuickLead';
 const gold = '#c9a96e';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/start' },
   title: 'Book Social Media Influencers & Creators — Influence Marketplace',
   description: 'Book social media influencers and creators, event hostesses, and music video creators near you. UGC content, paid Instagram shoutouts, creator campaigns, and VIP hostesses in Miami.',
   openGraph: {

@@ -75,9 +75,6 @@ export const metadata: Metadata = {
   verification: {
     google: "S8edkciJVfvUt7rZ_TIuu0UEZ9Im8lGKbh3Ix2qq0tE",
   },
-  alternates: {
-    canonical: "https://influencecreators.marketing",
-  },
   robots: {
     index: true,
     follow: true,
@@ -750,7 +747,7 @@ export default function RootLayout({
                   function gtag(){dataLayer.push(arguments);}
                   gtag('js', new Date());
                   ${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ? `gtag('config', '${process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}');` : ''}
-                  ${GA4_MEASUREMENT_ID ? `gtag('config', '${GA4_MEASUREMENT_ID}');` : ''}
+                  ${GA4_MEASUREMENT_ID ? `if (['influence.management','www.influence.management','influencecreators.marketing','www.influencecreators.marketing','influencemodels.agency','www.influencemodels.agency'].indexOf(window.location.hostname) !== -1) { gtag('config', '${GA4_MEASUREMENT_ID}'); }` : ''}
                 `,
               }}
             />

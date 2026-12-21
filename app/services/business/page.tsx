@@ -7,6 +7,7 @@ import MobileNav from '../../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services/business' },
   title: 'Brand Ambassadors Miami — Business Content & On-Site Creators Florida | Influence',
   description: 'Miami brand ambassadors. Creators visit your business to create reels, stories, and promo content on-site. Serving Miami, Fort Lauderdale, Boca Raton, Palm Beach restaurants, salons, gyms, retail.',
   openGraph: {

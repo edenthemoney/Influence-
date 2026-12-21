@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Check, Instagram, Camera, Sparkles } from 'lucide-react';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/instagram-creators-for-hire' },
   title: 'Instagram Creators for Hire | Book IG Creators | Influence',
   description: 'Book professional Instagram creators for brand campaigns, photo shoots, events, and content creation. Verified creators with real followers and engagement. Miami & Florida.',
   keywords: 'Instagram creators for hire, book Instagram creator, IG creators Miami, Instagram influencer for hire, social media creators',

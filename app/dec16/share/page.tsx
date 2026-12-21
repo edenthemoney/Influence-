@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import ShareTools from './share-tools';
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/dec16/share' },
   title: { absolute: 'Share the Dec 16 flyer | Influence' },
   robots: { index: false, follow: false },
 };
