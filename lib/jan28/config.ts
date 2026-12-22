@@ -17,11 +17,14 @@ export const STRIPE_ACCOUNT_ID = 'acct_1TOWINLibar2Zpvv';
 
 export type { CheckoutTier };
 
-const URL_ENV: Record<CheckoutTier, string> = {
-  early: 'NEXT_PUBLIC_JAN28_CHECKOUT_EARLY_URL',
-  mid: 'NEXT_PUBLIC_JAN28_CHECKOUT_MID_URL',
-  door: 'NEXT_PUBLIC_JAN28_CHECKOUT_DOOR_URL',
-  vip: 'NEXT_PUBLIC_JAN28_CHECKOUT_VIP_URL',
+// Read each NEXT_PUBLIC_ value by its literal name so Next.js inlines it at build time.
+// A dynamic lookup (process.env[name]) is not inlined and is empty at runtime on Netlify,
+// which left every buy button on "Checkout not connected".
+const CHECKOUT_URLS: Record<CheckoutTier, string | undefined> = {
+  early: process.env.NEXT_PUBLIC_JAN28_CHECKOUT_EARLY_URL,
+  mid: process.env.NEXT_PUBLIC_JAN28_CHECKOUT_MID_URL,
+  door: process.env.NEXT_PUBLIC_JAN28_CHECKOUT_DOOR_URL,
+  vip: process.env.NEXT_PUBLIC_JAN28_CHECKOUT_VIP_URL,
 };
 
 function httpsUrl(raw: string | undefined): string | null {
@@ -37,7 +40,7 @@ function httpsUrl(raw: string | undefined): string | null {
 }
 
 export function checkoutUrl(tier: CheckoutTier): string | null {
-  return httpsUrl(process.env[URL_ENV[tier]]);
+  return httpsUrl(CHECKOUT_URLS[tier]);
 }
 
 /** True only when the VIP price env var is a positive whole number of dollars. */
