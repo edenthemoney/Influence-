@@ -27,3 +27,13 @@
   for = "/.env.*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+[[headers]]
+  for = "/invoice"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/invoice/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

@@ -12,6 +12,7 @@ const EXCLUDED = [
   '/booking/success',
   '/shop/success',
   '/admin',
+  '/invoice',
 ];
 
 export default function GlobalLeadPopup() {
