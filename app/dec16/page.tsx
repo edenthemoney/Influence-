@@ -2,10 +2,11 @@
 import type { Metadata } from 'next';
 import TicketForm from './ticket-form';
 import Countdown from './countdown';
-import { HeroButtons, StickyBar } from './cta';
-import { PAYMENT_LINK_URL } from '@/lib/dec16/payment-link';
+import { HeroButtons, StickyBar, TicketButton, PerksLine, TicketQr } from './cta';
 import ShareButton from './share-button';
 import { INFLUENCE_CONNECT } from '@/lib/dec16/influence-connect';
+import { SHORT_TICKET_LINK } from '@/lib/dec16/payment-link';
+import { SHOW_SHORT_URL_IN_HEADER, SHARE_IMAGE_URL } from '@/lib/dec16/share-options';
 
 const HEADLINE = 'Meet the Right Brand Ambassadors for Your Business';
 
@@ -19,13 +20,13 @@ export const metadata: Metadata = {
       'An evening for business owners and brand ambassadors. Curated introductions, apps on us. Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
     url: 'https://influencecreators.marketing/dec16',
     type: 'website',
-    images: [{ url: 'https://influencecreators.marketing/dec16-assets/des-event-hero.webp', width: 1500, height: 2000, alt: 'Deseray Marie, host of Influence Connect' }],
+    images: [{ url: SHARE_IMAGE_URL, width: 1200, height: 630, type: 'image/png', alt: 'Influence Connect, Wed Dec 16, 4–7 PM, Serena Pastificio, Boca Raton. Entry $75. Ladies free.' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${HEADLINE} — Dec 16`,
     description: 'Wed, Dec 16, 2026, 4–7 PM ET at Serena Pastificio, Mizner Park, Boca Raton. Hosted by Deseray Marie. Entry $75.',
-    images: ['https://influencecreators.marketing/dec16-assets/des-event-hero.webp'],
+    images: [SHARE_IMAGE_URL],
   },
 };
 
@@ -85,6 +86,13 @@ export default function TicketsPage() {
 
       {/* First screen: Des in a real setting + event name, date, venue, host, above the Entry bar. */}
       <section className="ic-invite ic-e" aria-label="Influence Connect">
+        <a
+          href="/jan28"
+          data-testid="moved-notice"
+          className="flex min-h-14 shrink-0 items-center justify-center bg-[#c9a96e] px-4 text-center text-[16px] font-black leading-tight text-[#0b0a08]"
+        >
+          Moved to Thu Jan 28 →
+        </a>
         <div className="ic-invite-photo ic-e-photo">
           <img src="/dec16-assets/dec16-flyer-hero.webp" alt="Influence Connect flyer: Wed Dec 16, 4–7 PM, Serena Pastificio, Boca Raton, hosted by Deseray Marie" width={1080} height={1350} fetchPriority="high" decoding="async" className="h-full w-full object-contain object-center" />
         </div>
@@ -97,6 +105,11 @@ export default function TicketsPage() {
       </section>
 
       <header className="px-5 pb-6 pt-6">
+        {SHOW_SHORT_URL_IN_HEADER && (
+          <p data-testid="short-link" className="mb-4 text-[15px] font-bold leading-snug tracking-[0.02em] text-[#c9a96e]">
+            Tickets: {SHORT_TICKET_LINK}
+          </p>
+        )}
         <h1 className="font-display font-extrabold leading-[1.02]">
           <span className="block text-[min(38px,calc((100vw-40px)*0.092))] text-[#f4efe6]">Meet the Right</span>
           <span className="mt-1 block whitespace-nowrap text-[min(52px,calc((100vw-40px)*0.117))] font-bold tracking-[0.02em] text-[#c9a96e]">
@@ -146,12 +159,9 @@ export default function TicketsPage() {
 
       <section className="px-5 pb-6" aria-label="Countdown and tickets">
         <Countdown />
-        <a
-          href={PAYMENT_LINK_URL}
-          className="mt-4 flex min-h-14 w-full touch-manipulation items-center justify-center bg-[#c9a96e] px-4 text-[16px] font-black uppercase tracking-[0.14em] text-[#0b0a08]"
-        >
-          Entry · $75&nbsp;&nbsp;→
-        </a>
+        <TicketButton className="mt-4" />
+        <PerksLine className="mt-2.5 text-center" />
+        <TicketQr className="mt-4" />
       </section>
 
       <div className="ic-rule mx-5" />

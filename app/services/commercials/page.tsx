@@ -7,6 +7,7 @@ import MobileNav from '../../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services/commercials' },
   title: 'Commercial Creators Miami — TV Commercials & Speaking Roles Florida | Influence',
   description: 'Miami commercial creators. Professional actresses for TV commercials, web ads, brand spots & speaking roles in Miami, Fort Lauderdale, Boca Raton, Palm Beach. Script reading, dialogue, voiceover.',
   openGraph: {

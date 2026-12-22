@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
+
+// Read once, when this file loads during `next build`. Used only for robots on /jan28.
+const DEPLOY_CONTEXT = process.env.CONTEXT || 'production';
+
 const nextConfig = {
+  env: {
+    NEXT_PUBLIC_DEPLOY_CONTEXT: DEPLOY_CONTEXT,
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
@@ -10,15 +17,21 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   async redirects() {
     return [
-      // Influence Connect, rescheduled from Nov 18 to Dec 16, 2026: short links and
-      // old /nov18 links (printed QR codes, IG posts, Stripe redirect) all land on /dec16.
-      { source: '/tickets', destination: '/dec16', statusCode: 301 },
-      { source: '/tickets/success', destination: '/dec16/success', statusCode: 301 },
-      { source: '/tickets/:path*', destination: '/dec16', statusCode: 301 },
-      { source: '/t', destination: '/dec16', statusCode: 301 },
-      { source: '/share', destination: '/dec16/share', statusCode: 301 },
-      { source: '/nov18', destination: '/dec16', statusCode: 301 },
-      { source: '/nov18/:path*', destination: '/dec16/:path*', statusCode: 301 },
+      // Influence Connect is on /jan28. Short links stay temporary so a later event can repoint them.
+      // Next.js keeps the query string, including UTM parameters.
+      { source: '/tickets', destination: '/jan28', statusCode: 302 },
+      { source: '/tickets/success', destination: '/jan28/success', statusCode: 302 },
+      { source: '/tickets/:path*', destination: '/jan28', statusCode: 302 },
+      { source: '/t', destination: '/jan28', statusCode: 302 },
+      { source: '/tix', destination: '/jan28', statusCode: 302 },
+      { source: '/share', destination: '/jan28', statusCode: 302 },
+      // Past event pages. Permanent, including their success paths.
+      { source: '/nov18', destination: '/jan28', statusCode: 301 },
+      { source: '/nov18/success', destination: '/jan28/success', statusCode: 301 },
+      { source: '/nov18/:path*', destination: '/jan28', statusCode: 301 },
+      { source: '/dec16', destination: '/jan28', statusCode: 301 },
+      { source: '/dec16/success', destination: '/jan28/success', statusCode: 301 },
+      { source: '/dec16/:path*', destination: '/jan28', statusCode: 301 },
       { source: '/nov18-assets/influence-connect-nov18.ics', destination: '/dec16-assets/influence-connect-dec16.ics', statusCode: 301 },
       { source: '/nov18-assets/nov18-:rest', destination: '/dec16-assets/dec16-:rest', statusCode: 301 },
       { source: '/nov18-assets/:path*', destination: '/dec16-assets/:path*', statusCode: 301 },

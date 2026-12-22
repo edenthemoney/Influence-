@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/social-influencer-marketing' },
   title: 'Social Creator Marketing — Story Reposts, Collab Posts & Content | Influence',
   description: 'Book celebrity-connected creators for your music video and get creators to promote your song with story reposts, collab posts on TikTok & Instagram.',
 };

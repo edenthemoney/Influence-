@@ -1,6 +1,7 @@
 import PersonaLanding from '../components/PersonaLanding';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/event-creators' },
   title: 'Bottle Girls Miami | Event Hostesses & Creators for Events — Influence Marketplace',
   description: 'Book bottle girls, event hostesses, and creators for events in Miami, Fort Lauderdale, and Boca Raton. Clubs, parties, brand activations, and VIP bottle service. From $95/hr.',
   openGraph: {

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     siteName: 'Influence',
     type: 'website',
   },
+  alternates: { canonical: 'https://influencecreators.marketing/blog' },
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

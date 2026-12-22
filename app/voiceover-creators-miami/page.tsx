@@ -6,6 +6,7 @@ import MobileNav from '../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/voiceover-creators-miami' },
   title: 'Hire Voiceover Creators in Miami — Audiobooks, Commercials & Brand Ads | Influence',
   description: 'Book professional voiceover creators in Miami for commercials, audiobooks, brand ads, narration, and audio campaigns. Creators with Audible, Netflix, and major production experience.',
   openGraph: {

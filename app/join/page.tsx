@@ -4,6 +4,7 @@ import Link from 'next/link';
 import MobileNav from '../components/MobileNav';
 import { Crown, Camera, Instagram, DollarSign, MapPin, ChevronRight, CheckCircle } from 'lucide-react';
 import { useState } from 'react';
+import { trackEvent } from '../../lib/analytics';
 
 export default function JoinPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -49,6 +50,7 @@ export default function JoinPage() {
         body: JSON.stringify(formData),
       });
       if (!res.ok) throw new Error('Submission failed');
+      trackEvent('submit_application', { application_type: 'model' });
       setSubmitted(true);
     } catch {
       setError('Something went wrong. Please email us directly at influencemodelsagency@gmail.com');

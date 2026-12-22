@@ -6,6 +6,7 @@ import MobileNav from '../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/casting-network-miami' },
   title: 'Miami Casting Network — Find Creators, Actresses & Voiceover Creators | Influence',
   description: 'Influence is a Miami casting network connecting productions with professional creators, actresses, and voiceover creators. Casting for commercials, TV, film, and brand campaigns in South Florida.',
   openGraph: {

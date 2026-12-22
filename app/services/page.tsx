@@ -48,6 +48,7 @@ const serviceSchema = {
 };
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/services' },
   title: 'Services — Influence Marketplace | Creators, Content, Commercials & Events',
   description: 'Book professional creators for social media content, music reactions, business promos, video shoots, TV commercials, and events across South Florida.',
   openGraph: {

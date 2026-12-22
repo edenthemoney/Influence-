@@ -8,6 +8,7 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/marketplace' },
   title: 'Connect with Verified Creators & Influencers in Miami — Verified Creator Network | Influence',
   description: 'Browse verified creators and influencers for UGC content, music videos, brand campaigns, and events in Miami, Fort Lauderdale, Boca Raton, Palm Beach. Celebrity-connected creators available.',
   openGraph: {

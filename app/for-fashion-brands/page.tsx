@@ -6,6 +6,7 @@ import MobileNav from '../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/for-fashion-brands' },
   title: 'Creator Marketing for Fashion & Clothing Brands — Influence Marketplace',
   description: 'Book verified creators and influencers to wear and promote your clothing brand. UGC reels, product seeding, creator shoots, and Instagram shoutouts. Miami-based marketplace. From $450.',
   keywords: [

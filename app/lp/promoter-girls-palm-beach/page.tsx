@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/promoter-girls-palm-beach' },
   title: 'Promoter Girls Palm Beach — Book in 24 Hours | Influence',
   description: 'Professional bottle girls, hostesses and VIP creators for clubs, private events and brand activations across South Florida.',
 };

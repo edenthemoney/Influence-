@@ -6,6 +6,7 @@ import MobileNav from '../components/MobileNav';
 const gold = '#c9a96e';
 
 export const metadata: Metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/ugc-creators-miami' },
   title: 'UGC Creators Miami — UGC Content Creation Marketplace | Influence',
   description: 'Top UGC creators in Miami. Book verified influencers for authentic user-generated content, reels, TikToks, and brand videos. From $750.',
   openGraph: {

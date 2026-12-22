@@ -2,6 +2,7 @@ import PersonaLanding from '../components/PersonaLanding';
 import SimpleHeadcountBooking from '../components/SimpleHeadcountBooking';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/music-video-booking' },
   title: 'Hire Models for Music Video | Miami Music Video Girls — Influence Agency',
   description: 'Hire models for music video shoots in Miami. Featured, Lead or Ensemble tiers. Same-week availability. Verified talent with major artist credits. From $450.',
   openGraph: {

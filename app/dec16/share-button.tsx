@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import { SHARE_URL } from '@/lib/dec16/payment-link';
 
 // Story flyer handed to the iPhone share sheet (JPEG keeps it small enough to preload).
-const FLYER = '/dec16-assets/dec16-story-flyer.jpg';
-const FLYER_PNG = '/dec16-assets/dec16-story-flyer.png';
+const FLYER = '/dec16-assets/dec16-story-1207.jpg';
+const FLYER_PNG = '/dec16-assets/dec16-story-1207.png';
 const LINK_TEXT = SHARE_URL.replace('https://', '');
 let flyerFile: File | null = null;
 

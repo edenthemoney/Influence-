@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/lp/paid-influencer-marketing' },
   title: 'Paid Creator Marketing — Story Reposts, Collab Posts & Content | Influence',
   description: 'Celebrity-connected creators deliver scroll-stopping content — story reposts, collab posts, reels, reviews & campaigns — ready to post in 48 hours.',
 };

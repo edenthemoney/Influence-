@@ -1,6 +1,7 @@
 import PersonaLanding from '../components/PersonaLanding';
 
 export const metadata = {
+  alternates: { canonical: 'https://influencecreators.marketing/influencer-campaigns' },
   title: 'Book Social Media Influencers | Creator Marketing Marketplace — Influence Marketplace',
   description: 'Book social media influencers for coordinated campaigns. Instagram, TikTok, and YouTube creator rollouts with synchronized launches and performance tracking. From $2,000.',
   openGraph: {

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Miami Creator Marketing Guide 2026 \u2014 Local Strategies | Influence" },
   description: "Complete guide to creator marketing in Miami for 2026. Learn local strategies, Miami-specific platforms, venues, and how to work with Miami influencers for maximum impact.",
   keywords: "marketing agency Boca Raton,creator marketplace,UGC content creation,music promotion,brand campaigns,Boca Raton marketing,South Florida creators,social media marketing,influencer campaigns",
-  alternates: { canonical: "https://influencecreators.marketing" },
+  alternates: { canonical: "https://influencecreators.marketing/blog/miami-influencer-marketing-guide-2026" },
   openGraph: {
     title: "Miami Creator Marketing Guide 2026 \u2014 Local Strategies",
     description: "Miami creator marketing strategies for 2026. Local insights, venue partnerships, and Miami-specific tactics.",

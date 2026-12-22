@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: { absolute: "Book Actress Creators in Miami \u2014 Acting, Casting & Speaking Roles | Influence | Influence Marketing" },
   description: "Hire professional actress creators in Miami for commercials, TV, film, casting calls, speaking roles, and brand campaigns. Our network includes creators with Netflix, Audible, and major production credits. South Florida.",
   keywords: "marketing agency Boca Raton,creator marketplace,UGC content creation,music promotion,brand campaigns,Boca Raton marketing,South Florida creators,social media marketing,influencer campaigns",
-  alternates: { canonical: "https://influencecreators.marketing" },
+  alternates: { canonical: "https://influencecreators.marketing/actress-creators-miami" },
   openGraph: {
     title: "Book Actress Creators in Miami \u2014 Acting & Casting | Influence",
     description: "Professional actress creators with on-camera, commercial, and film experience. From $750.",
