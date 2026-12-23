@@ -38,6 +38,7 @@ function mapStripeError(error: unknown): InvoiceRequestError {
 
 function lineMetadata(draft: NormalizedInvoice): Stripe.MetadataParam {
   const metadata: Stripe.MetadataParam = {
+    brand: 'influence',
     source: 'creator_invoice',
     invoiceNumber: draft.invoiceNumber,
     creatorName: draft.creatorName,
@@ -82,7 +83,7 @@ export async function createOnStripe(draft: NormalizedInvoice): Promise<string> 
       name: draft.clientName,
       email: draft.clientEmail,
       phone: draft.clientPhone || undefined,
-      metadata: { business: draft.clientBusiness },
+      metadata: { brand: 'influence', business: draft.clientBusiness },
     };
     if (customerId) {
       await stripe.customers.update(customerId, customerFields);

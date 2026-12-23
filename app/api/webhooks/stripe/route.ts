@@ -1,16 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { stripe } from '@/lib/stripe';
 import { sendOrderNotification, sendCustomerConfirmation } from '@/lib/email';
+import { paidOrderFromSession } from '@/lib/orders/checkout';
+import { upsertOrder } from '@/lib/orders/store';
 import nodemailer from 'nodemailer';
-
-// Simple in-memory storage for orders (replace with database in production)
-declare global {
-  var orders: any[];
-}
-
-if (!global.orders) {
-  global.orders = [];
-}
+import type Stripe from 'stripe';
 
 export async function POST(req: NextRequest) {
   let body: string;
@@ -56,30 +50,24 @@ export async function POST(req: NextRequest) {
   const eventType = event.type as string;
 
   switch (eventType) {
-    case 'checkout.session.completed': {
-      const session = event.data.object as any;
-      
-      const order = {
-        id: session.id,
-        amount: session.amount_total ? session.amount_total / 100 : 0,
-        customerEmail: session.customer_email || session.metadata?.clientEmail || 'no-email@provided.com',
-        customerName: session.customer_details?.name || 'N/A',
-        status: 'paid',
-        createdAt: new Date().toISOString(),
-        metadata: session.metadata,
-        promotionType: session.metadata?.promotionType || 'business',
-        instructions: session.metadata?.instructions || '',
-        songTitle: session.metadata?.songTitle || '',
-        songLink: session.metadata?.songLink || '',
-        packageTier: session.metadata?.packageTier || session.metadata?.packageName || '',
-        influencerId: session.metadata?.influencerId || '',
-      };
+    case 'checkout.session.completed':
+    case 'checkout.session.async_payment_succeeded': {
+      const session = event.data.object as Stripe.Checkout.Session;
+      const order = paidOrderFromSession(session);
+      if (!order) {
+        console.log('Checkout payment pending:', session.id, session.payment_status);
+        break;
+      }
 
-      // Store order
-      global.orders.unshift(order);
-      
-      // Log to console (you can see this in Netlify function logs)
-      console.log('✅ NEW ORDER:', JSON.stringify(order, null, 2));
+      try {
+        const { created } = await upsertOrder(order);
+        if (!created) break;
+      } catch (error) {
+        console.error('Paid checkout persistence failed:', session.id, error);
+        return NextResponse.json({ error: 'Failed to persist order' }, { status: 500 });
+      }
+
+      console.log('✅ NEW ORDER:', order.id);
 
       // Send email notifications
       try {

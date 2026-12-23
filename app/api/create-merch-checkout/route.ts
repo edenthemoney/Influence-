@@ -58,7 +58,9 @@ export async function POST(req: NextRequest) {
           },
         },
       ],
+      payment_intent_data: { metadata: { brand: 'influence' } },
       metadata: {
+        brand: 'influence',
         orderType: 'merch',
         items: JSON.stringify(items.map((i: any) => `${i.name} (${i.size}) x${i.qty}`)),
       },

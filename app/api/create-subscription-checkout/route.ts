@@ -32,11 +32,11 @@ export async function POST(req: NextRequest) {
         },
       ],
       subscription_data: {
-        metadata: { planId, type: 'subscription' },
+        metadata: { brand: 'influence', planId, type: 'subscription' },
       },
       success_url: `${BASE_URL}/success?session_id={CHECKOUT_SESSION_ID}&type=subscription`,
       cancel_url: `${BASE_URL}/pricing?billing=subscription`,
-      metadata: { planId, price: price.toString(), type: 'subscription' },
+      metadata: { brand: 'influence', planId, price: price.toString(), type: 'subscription' },
     });
 
     return NextResponse.json({ url: session.url });
