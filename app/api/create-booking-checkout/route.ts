@@ -45,6 +45,7 @@ export async function POST(req: NextRequest) {
       });
     }
 
+    const bookingMetadata = { brand: 'influence', bookingSource: 'model-booking' };
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: lineItems,
@@ -52,8 +53,11 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/booking/success?session_id={CHECKOUT_SESSION_ID}&type=model-booking`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/model-booking`,
       ...(email ? { customer_email: email } : {}),
+      ...(isMonthly
+        ? { subscription_data: { metadata: bookingMetadata } }
+        : { payment_intent_data: { metadata: bookingMetadata } }),
       metadata: {
-        bookingSource: 'model-booking',
+        ...bookingMetadata,
         serviceType,
         bookingType,
         packageName,

@@ -98,7 +98,9 @@ export async function POST(req: NextRequest) {
       success_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/booking/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'}/pricing`,
       customer_email: clientEmail,
+      payment_intent_data: { metadata: { brand: 'influence' } },
       metadata: {
+        brand: 'influence',
         packageTier,
         influencerId,
         promotionType: promotionType || 'business',
