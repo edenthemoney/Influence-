@@ -129,6 +129,30 @@ export async function POST(req: NextRequest) {
 
     case 'invoice.paid': {
       const invoice = event.data.object as any;
+      if (invoice.metadata?.source === 'creator_invoice') {
+        try {
+          if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
+            const t = nodemailer.createTransport({
+              service: 'gmail',
+              auth: { user: process.env.GMAIL_USER, pass: process.env.GMAIL_APP_PASSWORD },
+            });
+            const amount = ((invoice.amount_paid || 0) / 100).toFixed(2);
+            const number = invoice.number || invoice.metadata?.invoiceNumber || invoice.id;
+            const client = invoice.customer_name || invoice.customer_email || 'Client';
+            await t.sendMail({
+              from: `"Influence Invoices" <${process.env.GMAIL_USER}>`,
+              to: `${process.env.GMAIL_USER}, alphatrustsolutions@gmail.com`,
+              subject: `Paid invoice ${number} — $${amount} — ${client}`,
+              text: `A creator invoice was paid.\n\nInvoice: ${number}\nAmount: $${amount}\nClient: ${client}\nEmail: ${invoice.customer_email || 'N/A'}\nCreator: ${invoice.metadata?.creatorName || 'N/A'}\nReceipt: ${invoice.hosted_invoice_url || invoice.id}`,
+            });
+          } else {
+            console.log('Creator invoice paid:', invoice.id, invoice.number);
+          }
+        } catch (e) {
+          console.error('Creator invoice payment email failed:', e);
+        }
+        break;
+      }
       // Notify on recurring subscription payments (not the first one — that's handled by checkout.session.completed)
       if (invoice.billing_reason === 'subscription_cycle') {
         try {
@@ -189,6 +213,14 @@ export async function POST(req: NextRequest) {
         invoiceId: invoice.id,
         hostedUrl: invoice.hosted_invoice_url,
       }));
+      break;
+    }
+
+    case 'invoice.payment_failed': {
+      const invoice = event.data.object as any;
+      if (invoice.metadata?.source === 'creator_invoice') {
+        console.log('Creator invoice payment failed:', invoice.id, invoice.number);
+      }
       break;
     }
 
