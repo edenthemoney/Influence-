@@ -4,6 +4,7 @@ import { createLeadRateLimiter, hasValidContact, leadSpamReason } from './spam';
 
 test('validates either contact method and rejects malformed supplied contact details', () => {
   assert.equal(hasValidContact({ email: " o'connor+booking@example.com " }), true);
+  assert.equal(hasValidContact({ email: 'founder@brand.xn--p1ai' }), true);
   assert.equal(hasValidContact({ email: '', phone: '(305) 555-0100' }), true);
   assert.equal(hasValidContact({ email: 'client@example.com', phone: '555-0100' }), true);
   assert.equal(hasValidContact({ email: ' ', phone: null }), false);

@@ -4,7 +4,7 @@ const DISPOSABLE_DOMAINS = [
   '10minutemail.com', 'sharklasers.com', 'trashmail.com', 'throwaway.email',
 ];
 const SPAM_PHRASES = /\b(?:(?:buy|quality) backlinks|(?:seo|link building) services|(?:boost|improve) your (?:seo|rankings)|guest post (?:offer|opportunity)|crypto (?:investment|giveaway|trading signals)|casino bonus|online casino)\b/i;
-const EMAIL_FORMAT = /^[^\s@<>"]+@(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i;
+const EMAIL_FORMAT = /^[^\s@<>"]+@(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+(?:[a-z]{2,}|xn--[a-z\d-]{2,})$/i;
 const WINDOW_MS = 10 * 60 * 1000;
 const REQUEST_LIMIT = 5;
 
