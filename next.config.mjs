@@ -1,3 +1,24 @@
+const previewContexts = new Set(['branch-deploy', 'deploy-preview', 'dev']);
+
+// Inlined into the server bundle. Netlify Functions do not receive CONTEXT at runtime.
+// Unknown values default to production so preview codes stay off.
+function talentBuildContext() {
+  const ctx = process.env.CONTEXT || '';
+  if (previewContexts.has(ctx)) return ctx;
+  if (ctx === 'production') return 'production';
+  // `next dev` evaluates this file with NODE_ENV=development. `next build` does not.
+  if (process.env.NODE_ENV === 'development') return 'dev';
+  return 'production';
+}
+
+const talentContext = talentBuildContext();
+const talentRequireBlobs = process.env.NETLIFY === 'true'
+  || process.env.CONTEXT === 'production'
+  || process.env.CONTEXT === 'branch-deploy'
+  || process.env.CONTEXT === 'deploy-preview'
+  ? '1'
+  : '0';
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Netlify sets CONTEXT while the site builds (production, branch-deploy,
@@ -6,6 +27,8 @@ const nextConfig = {
   // A build with no CONTEXT is treated as production.
   env: {
     CONTEXT: process.env.CONTEXT || 'production',
+    TALENT_BUILD_CONTEXT: talentContext,
+    TALENT_REQUIRE_BLOBS: talentRequireBlobs,
   },
   images: {
     // `/_next/image` on Netlify currently returns 400

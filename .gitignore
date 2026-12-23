@@ -41,5 +41,8 @@ prisma/migrations/
 # Local Netlify folder
 .netlify
 
+# Talent board local store
+.data/
+
 # Private local marketing assets
 marketing/
