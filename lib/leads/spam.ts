@@ -35,7 +35,7 @@ export function leadSpamReason(lead: Record<string, unknown>) {
   if (name.length > 150 || notes.length > 5000) return 'excessive-length';
   const content = `${name}\n${notes}`;
   if (/<\s*\/?\s*[a-z][a-z\d-]*(?=[\s/>])[^>]*>/i.test(content) || /<\s*(?:script\b|a\s+href\b)/i.test(content)) return 'html';
-  if ((content.match(/(?:https?:\/\/|www\.)[^\s<>]+/gi) || []).length >= 2) return 'multiple-urls';
+  if ((content.match(/(?:https?:\/\/|www\.)[^\s<>]+/gi) || []).length >= 4) return 'multiple-urls';
   if (SPAM_PHRASES.test(content)) return 'spam-phrase';
   return null;
 }

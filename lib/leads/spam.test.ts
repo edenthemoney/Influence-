@@ -24,7 +24,11 @@ test('allows normal messages and filters each spam signal', () => {
   assert.equal(leadSpamReason({ email: 'test@SUB.MAILINATOR.COM ' }), 'disposable-email');
   assert.equal(leadSpamReason({ notes: '<script' }), 'html');
   assert.equal(leadSpamReason({ name: '<a href="https://example.com">test</a>' }), 'html');
-  assert.equal(leadSpamReason({ name: 'www.example.com', notes: 'See https://other.example' }), 'multiple-urls');
+  assert.equal(leadSpamReason({ name: 'www.example.com', notes: 'See https://other.example' }), null);
+  assert.equal(leadSpamReason({
+    name: 'www.example.com',
+    notes: 'References: https://other.example https://video.example https://brand.example',
+  }), 'multiple-urls');
   for (const notes of ['Buy backlinks today', 'SEO services', 'Crypto giveaway', 'Casino bonus']) {
     assert.equal(leadSpamReason({ notes }), 'spam-phrase');
   }
