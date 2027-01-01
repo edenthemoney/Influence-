@@ -23,7 +23,7 @@ const organizationSchema = {
   },
   contactPoint: {
     '@type': 'ContactPoint',
-    telephone: '+1-561-552-0392',
+    url: 'https://influencemodels.agency',
     contactType: 'sales',
   },
   sameAs: [
